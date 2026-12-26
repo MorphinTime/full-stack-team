@@ -65,7 +65,7 @@ Three sources added in plugin v1.2.0, full text under `references/taste-skill/`,
 
 1. **Art direction first (Taste):** before building a new page, pick an art direction and work from reference images or a named reference. Reference image assets are excluded from this pack: use a user-supplied image, a named reference, or Taste library search; if none is available, state that limitation and proceed from the named direction, never invent a reference. Generic layout with swapped colours is a failure.
 2. **Browser preview gate (Taste + Hallmark):** before declaring UI done, render the page in a real browser at mobile and desktop widths and look at it. Code-only verification is not done.
-3. **Anti-slop lint (Hallmark):** for an existing page or small fix, run lint only: Hallmark `SKILL.md` plus its gates section, not the full Hallmark build flow. For a new page or explicit redesign, the full flow applies. Run the Hallmark checks against machine-made tells: eyebrow above every heading, tracked-capital labels, one coloured word in a headline, repetitive headlines, empty frames, hero that misses its screen. Findings are fixed or explicitly waived by the user, never silently shipped.
+3. **Anti-slop lint (Hallmark):** small-fix exemption: a change to one component or property with no layout, headline, theme, or section change (colour, spacing, icon, motion timing) does not load Hallmark; master pre-delivery checklist plus browser/screenshot check decides, and Hallmark is marked `n/a: small fix` in the report. Existing page with layout/headline/section change: lint only, Hallmark `SKILL.md` plus its gates section, not the full build flow. New page or explicit redesign: full flow. Run the Hallmark checks against machine-made tells: eyebrow above every heading, tracked-capital labels, one coloured word in a headline, repetitive headlines, empty frames, hero that misses its screen. Findings are fixed or explicitly waived by the user, never silently shipped.
 4. **Motion craft (Emil):** ease-out on enter, never scale from 0, every button has an active state, animate only with purpose, and know when not to animate. Where Emil and UI-Effect disagree on a micro-interaction, UI-Effect exact catalog timings win; Emil wins on general motion judgement.
 5. **Existing design system still wins.** Taste and Hallmark themes apply to new pages or explicit redesigns only. They never restyle an existing product mid-project without user approval.
 
@@ -93,14 +93,15 @@ The agent does not choose by preference. It routes by task branch. A task may ma
 | Gestures | `references/emil-kowalski/gestures/SKILL.md` | `references/emil-kowalski/emil-design-eng/SKILL.md` |
 | Animation performance | `references/emil-kowalski/animation-performance/SKILL.md` | `references/ui-effect/SKILL.md` |
 | Native / Swift UI | `references/emil-kowalski/mobile-native/SKILL.md` or `references/emil-kowalski/write-swift/SKILL.md` | `references/addy-frontend-ui-engineering/SKILL.md` |
-| Before declaring UI done | `references/hallmark/SKILL.md` anti-slop lint (lint only for existing page/small fix) + browser preview | Master pre-delivery checklist |
+| Before declaring UI done, small fix (one component/property, no layout/headline/theme change) | Master pre-delivery checklist + browser/screenshot; Hallmark `n/a: small fix` | none |
+| Before declaring UI done, layout/headline/section/new page | `references/hallmark/SKILL.md` anti-slop lint (lint only for existing page) + browser preview | Master pre-delivery checklist |
 | No row matches | Master precedence rules decide; search references by task keyword | Record branch as `unrouted:<keyword>` in load manifest |
 
 Routing rules:
 1. Identify the branch first, name the deciding source in the handoff (team) or final report (solo), then read that source's `SKILL.md` fully before acting. A source folder is searched by filename and heading, at most 5 matching files read; the whole folder tree is never loaded.
 2. Supporting sources are pointers, not load instructions: load only on evidence (deciding source points there, task touches that branch, or a named gap). They never override the deciding source.
 3. If two sources still conflict after routing, the precedence and conflict rules in this master decide. If still unclear, stop and ask the user.
-4. The pre-delivery checklist is the final gate for the routed branch: browser preview seen (or unavailable stated plainly, never claimed), Hallmark findings fixed or waived, accessibility checked, states present. Mark non-applicable items `n/a: <reason>`. Any applicable unchecked item means not done.
+4. The pre-delivery checklist is the final gate for the routed branch: browser preview seen (or unavailable stated plainly, never claimed), Hallmark findings fixed or waived where Hallmark applies (small-fix exemption above), accessibility checked, states present. Mark non-applicable items `n/a: <reason>`. Any applicable unchecked item means not done.
 
 ## Shared contract with Backend Coder (when both skills run in one task)
 
@@ -118,7 +119,7 @@ Routing rules:
 
 ## Accuracy discipline (token-smart, no accuracy loss)
 
-Accuracy comes from the right rules plus verified facts, not from loading every file. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
+Never trust without evidence, never assume. Accuracy comes from the right rules plus verified facts, not from loading every file. Label estimates as estimates and unknowns as unknowns in every report. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
 
 1. **Master always, fully:** read this master file start to end before acting. It holds the conflict rules, routing table, and checklists.
 2. **Route first, then read:** identify the task branch in the source routing table and name the deciding source in the handoff (team mode) or the final report (solo mode). A task may match several branches: route each part separately, load one branch source at a time as you reach that part, and apply the master precedence rules when branch sources conflict. Read the deciding source's `SKILL.md` fully; if the source is a folder with no root `SKILL.md`, the routing table names the exact sub-file. Follow only pointers that match this branch. Search inside a folder by filename and heading first, read at most 5 matching files, and narrow the terms instead of reading more. Never read a whole `references/` tree. Record a load manifest: branch, deciding source path, supporting paths actually loaded, search terms used.

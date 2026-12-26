@@ -4,11 +4,11 @@
 
 **Solo mode** is the default for a single task: one role, one job, report the result with the deciding source named. No team artifacts, no other roles, other-role prerequisites do not apply. Commit, push, deploy, and destructive actions still need explicit approval.
 
-**Team mode** runs when the user asks for a team/full project, or confirms continuing a spec that belongs to the current task. A stale spec never triggers team mode. Phases run in order, one role at a time, with recorded approval gates. Shortcuts `team, no ship` and `team, spec only` are pre-approved waivers; any other waiver is recorded with the user's words after stating the risk once.
+**Team mode** runs when the user asks for a team/full project, or confirms continuing a spec that belongs to the current task. A stale spec never triggers team mode. Phases run in order, one role at a time, with recorded approval gates. Shortcuts `team, no ship` and `team, spec only` are pre-approved waivers. `team, hotfix:` is the urgent fast-track: reproduce with evidence, light hotfix spec, focused QA verdict, deploy gate; reproduce/QA/deploy approval never skipped, post-incident follow-up recorded. any other waiver is recorded with the user's words after stating the risk once.
 
 ## Phases and gates
 
-1. Architect: grill, spec, ADR/glossary. Gate: user approves spec (recorded with artifact version). Then tickets.
+1. Architect: grill, spec, ADR/glossary. Fully specified task: light-spec tier (no grilling, one-page spec). Gate: user approves spec (recorded with artifact version). Then tickets.
 2. Build, only the side(s) the approved spec touches: Backend Coder (API contract first, contract file lives in the repo), Frontend Coder (against the contract and existing design system). Untouched side recorded not applicable.
 3. QA Reviewer: fresh-eyes review against spec and standards, evidence-based verdict. Ship-with-fixes only for minor findings. Findings loop back to the coders; re-review covers only the fix diff. Maximum 3 fix loops, then escalate.
 4. Ship Engineer: threat model, hardening, CI, launch and rollback checklist. Gate: user approves deploy for the exact commit, branch, and target; that approval covers commit and push inside the plan.

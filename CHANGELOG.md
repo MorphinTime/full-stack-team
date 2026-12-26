@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.2 - 2026-12-26
+
+Simulation-driven fixes (solo 10 tasks, team 8 tasks simulated and ranked; token figures are estimates from measured file sizes, real-run proof still pending):
+
+- Hallmark small-fix exemption: one component/property change with no layout, headline, theme, or section change does not load Hallmark; master checklist plus browser/screenshot decides, marked `n/a: small fix`.
+- Light-spec tier: fully specified tasks (goal, users, scope, verified stack, success criteria, no open product decision) skip grilling, load the spec source only, and write a one-page spec. Gate and record unchanged.
+- Hotfix fast-track (`team, hotfix:`): reproduce with evidence, light hotfix spec, touched side only, focused QA verdict, deploy gate for exact commit/branch/target, post-incident follow-up ticket. Reproduce, QA, and deploy approval are never skipped; urgency is never assumed.
+- Evidence rule stated in every master: never trust without evidence, never assume; label estimates and unknowns.
+
 ## 1.3.1 - 2026-12-26
 
 Smoke-test fixes: 15 scenarios simulated against v1.3.0 (3 clean pass, 7 loose, 5 fail); all gaps fixed.

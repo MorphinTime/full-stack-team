@@ -62,7 +62,7 @@ Route by task branch. Load only the row you are on.
 
 ## Accuracy discipline (token-smart, no accuracy loss)
 
-Accuracy comes from the right rules plus verified facts, not from loading every file. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
+Never trust without evidence, never assume. Accuracy comes from the right rules plus verified facts, not from loading every file. Label estimates as estimates and unknowns as unknowns in every report. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
 
 1. **Master always, fully:** read this master file start to end before acting. It holds the conflict rules, routing table, and checklists.
 2. **Route first, then read:** identify the task branch in the source routing table and name the deciding source in the handoff (team mode) or the final report (solo mode). A task may match several branches: route each part separately, load one branch source at a time as you reach that part, and apply the master precedence rules when branch sources conflict. Read the deciding source's `SKILL.md` fully; if the source is a folder with no root `SKILL.md`, the routing table names the exact sub-file. Follow only pointers that match this branch. Search inside a folder by filename and heading first, read at most 5 matching files, and narrow the terms instead of reading more. Never read a whole `references/` tree. Record a load manifest: branch, deciding source path, supporting paths actually loaded, search terms used.

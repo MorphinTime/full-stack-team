@@ -22,6 +22,8 @@ Sources: Superpowers brainstorming + writing-plans (343,917-star pack), Matt Poc
 
 ## Workflow
 
+**Light-spec tier:** use it only when evidence shows the task is fully specified: goal, users, scope boundaries, existing stack/system verified from the repo, and success criteria are all known, with no open product decision. Then skip grilling (verify only what the repo cannot answer), load only the spec source, and write a one-page light spec: objective, scope, out of scope, contract impact, success criteria, risks. The spec gate and its record still apply. Tickets only if the work splits into more than one vertical slice; otherwise one ticket line in the handoff. If any criterion is missing, use the full workflow below. Record `light spec: <evidence>` or `full spec: <missing criterion>` in the handoff.
+
 1. Grill: relentless interview on goal, users, constraints, edge cases, failure modes. Play back your understanding; size the work honestly.
 2. Domain: update glossary and ADRs during the interview.
 3. Spec: write the gated spec; user approves before planning. Follow-up changes get a delta spec, not a rewrite.
@@ -60,7 +62,7 @@ Route by workflow step. Load only the row you are on.
 
 ## Accuracy discipline (token-smart, no accuracy loss)
 
-Accuracy comes from the right rules plus verified facts, not from loading every file. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
+Never trust without evidence, never assume. Accuracy comes from the right rules plus verified facts, not from loading every file. Label estimates as estimates and unknowns as unknowns in every report. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
 
 1. **Master always, fully:** read this master file start to end before acting. It holds the conflict rules, routing table, and checklists.
 2. **Route first, then read:** identify the task branch in the source routing table and name the deciding source in the handoff (team mode) or the final report (solo mode). A task may match several branches: route each part separately, load one branch source at a time as you reach that part, and apply the master precedence rules when branch sources conflict. Read the deciding source's `SKILL.md` fully; if the source is a folder with no root `SKILL.md`, the routing table names the exact sub-file. Follow only pointers that match this branch. Search inside a folder by filename and heading first, read at most 5 matching files, and narrow the terms instead of reading more. Never read a whole `references/` tree. Record a load manifest: branch, deciding source path, supporting paths actually loaded, search terms used.

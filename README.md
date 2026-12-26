@@ -166,6 +166,7 @@ Accuracy is the priority, but waste is still engineered out:
 - **Shared rules, loaded once per session.** The accuracy, handoff, and discipline blocks are identical in every master so a solo role stands alone; in team mode, content already loaded is never re-read in a later phase.
 - **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
 
+- **Light spec and hotfix paths.** A fully specified task skips grilling for a one-page light spec. `team, hotfix:` runs an urgent path that still requires reproduce evidence, a QA verdict, and deploy approval. Small frontend fixes skip the Hallmark lint load.
 - **Routed loading, not everything loading.** A role reads its master fully, then the deciding source for its task branch. Other sources stay on disk and load only when the task needs them. In v1.2.0 every role read every reference: one real team task on an 87K-line codebase burned 372K tokens, and Frontend Coder's reference tree alone was ~482K tokens. Routed loading cuts a typical frontend branch to roughly 10K tokens of instructions, with the same rules deciding the work.
 - **Map the codebase, then read.** Search and file tree first; read touched files, neighbours, and tests. No whole-codebase reads, no `node_modules`, no lockfiles.
 - **No re-reads.** A later phase or fix loop re-reads only what changed, not the whole spec, diff, or skill again.

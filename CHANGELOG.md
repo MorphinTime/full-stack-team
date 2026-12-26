@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 - 2026-12-26
+
+- Skill choice picks direction. A role skill invoked directly no longer asks A/B/C/D; it asks only mode 1 Token efficiency, 2 Balance, or 3 Task accuracy. Team Lead asks team direction A/B/C plus mode. Plain words asking for the other direction still switch.
+
 ## 1.4.1 - 2026-12-26
 
 - Docs sync only, no skill behaviour change: README, EXAMPLES, and CHANGELOG wording aligned with v1.4.0 (single-component exemption naming, shortcuts marked optional and never required, no task-size assumptions).

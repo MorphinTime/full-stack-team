@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6 - 2026-12-26
+
+Docs sync for mode 3 exact original. README, GEMINI.md, docs/WORKFLOW.md, and docs/EXAMPLES.md now state the same rule as the skills: modes 1-2 compressed master routing, mode 3 Task accuracy reads every original SKILL.md of the role fully, word to word, plus pointed instruction files; asset/media bulk is not copied. Verified by 18-run test, all modes individual and team, 18/18 pass, mode 3 original counts exact (Architect 11/11, Backend 2/2, Frontend 44/44, QA 9/9, Ship 6/6, Team 66/66).
+
 ## 1.4.5 - 2026-12-26
 
 Exact original skill data in mode 3, every skill. Fresh comparison against all original skills found 68 reference files byte-identical to their originals; Backend Coder was the one exception, its two originals (Addy api-and-interface-design, ECC backend-patterns) combined and compressed into the master, code examples shortened. Both originals now sit verbatim under `skills/backend-coder/references/`. Mode 3 Task accuracy now means, in each role and each team phase: read EVERY original `SKILL.md` under that role's `references/` fully, word to word, before work — all of them, not only the touched branch, no master summary substituting. Modes 1 and 2 unchanged, compressed as before. Fresh folder-by-folder audit against today's original repos: 52 of 57 selected skill units exact file-for-file; fixed the one missing instruction file (Addy accessibility checklist). UI-UX-Pro-Max supporting files refreshed from upstream (4 files). Asset/media bulk not copied: Hallmark theme preview images (5.3 MB) and Taste assets (108.6 MB) are not instructions.

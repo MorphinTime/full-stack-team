@@ -1,0 +1,48 @@
+# Examples
+
+## Solo: frontend fix
+
+```
+/frontend-coder
+Fix the login button colour. Match the existing design system.
+```
+
+Only the Frontend Coder runs. It reads the existing tokens first, changes the button, verifies contrast and states, and reports. No spec, no QA phase, no ship phase.
+
+## Solo: backend bug
+
+```
+/backend-coder
+Fix the 500 error on /api/users. Reproduce it first.
+```
+
+Reproduce, diagnose root cause, fix, verify with the failing case plus the test suite.
+
+## Solo: review
+
+```
+/qa-reviewer
+Review my last commit against the spec. Verdict with evidence.
+```
+
+Two-axis review (spec and standards), tests run, findings categorised by severity, one verdict: ship, ship with fixes, or do not ship.
+
+## Team: full project
+
+```
+/team-lead
+Build a small expense tracker web app. Login, add expense, monthly total chart.
+Deploy on my Mac with Docker when ready.
+```
+
+1. Architect grills the open questions, writes spec and tickets to the temp team folder.
+2. You reply `approved`.
+3. Backend defines the API contract and builds; Frontend builds against the contract.
+4. QA reviews with evidence; findings loop back to the coders until the verdict is ship.
+5. Ship hardens, sets up CI and Docker, writes the launch and rollback checklist.
+6. You reply `approved`. It deploys, verifies live behaviour, and reports with the rollback path.
+
+## Team shortcuts
+
+- `team, no ship: build an expense tracker` stops after the QA verdict.
+- `team, spec only: build an expense tracker` stops after spec approval.

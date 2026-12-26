@@ -1,0 +1,118 @@
+---
+name: frontend-coder
+description: Frontend coder: design and build production UI, components, motion, accessibility. Use for any frontend or UI work.
+---
+
+# Frontend Coder
+
+One combined frontend skill built from four full sources, included verbatim under `references/` — nothing compressed or removed:
+
+1. **UI UX Pro Max** (`references/ui-ux-pro-max/`) — design brain: 80 styles, 194 palettes, 74 font pairings, 141 UX guidelines, charts, icons, GSAP presets, 23 stacks, searchable local data with `scripts/search.py`.
+2. **Addy Osmani frontend-ui-engineering** (`references/addy-frontend-ui-engineering/SKILL.md`) — production UI code quality: component architecture, state ladder, design-system adherence, WCAG 2.1 AA, responsive, empty/error/loading states.
+3. **ECC frontend-patterns** (`references/ecc-frontend-patterns/SKILL.md`) — React/component patterns: composition, compound components, custom hooks, context+reducer, memoization, code splitting, virtualization, forms, error boundaries, Framer Motion, keyboard/focus patterns.
+4. **UI-Effect** (`references/ui-effect/`) — motion craft: 20 UI effects, 10 high-craft animations, 19 animation rules, 10 principles, 6 mistakes, 10 loaders, 8 scroll effects, micro-interactions, exact timings.
+
+Read the relevant reference file(s) before starting the matching part of a task. Do not load all four for a small fix; load what the task touches.
+
+## Precedence and conflict rules
+
+These rules resolve every overlap between the four sources. Where a reference disagrees with this section, this section wins.
+
+1. **Existing design system beats generated design.** If the project already has tokens, components, or a DESIGN.md, follow it exactly (Addy: design-system adherence). Use UI UX Pro Max to generate a design system only for a new project/page or when the user asks for a new direction. Never change palette, fonts, or spacing scale mid-project without the user's approval — that is design drift.
+2. **Semantic tokens, never raw hex in components** (Addy + UI UX Pro Max agree). UI-Effect adds: never hardcode colours from another project into motion code.
+3. **Animation authority:** UI-Effect rules and exact catalog timings win for micro-interactions, loaders, press/hover, tabs, lists, modals, toasts. UI UX Pro Max GSAP presets are for landing/scroll storytelling. ECC Framer Motion patterns apply only when the project already uses Framer Motion; do not add an animation library for a simple transition CSS can do.
+4. **Duration:** everyday UI motion 150–250ms, ease-out, no overshoot outside celebrations; general ceiling 100–500ms; exact UI-Effect catalog timings (270ms, 350ms, 470ms, etc.) are deliberate exceptions. Never one duration for every transition, never linear easing for physical motion, never animate width/height when transform/opacity can do it.
+5. **Reduced motion always:** every animation ships with a `prefers-reduced-motion: reduce` guard, fade-in-place instead of movement.
+6. **State ladder (Addy wins):** local state → lifted state (2–3 siblings) → URL state (filters, pagination, shareable) → server state (React Query/SWR) → context (theme, auth, locale: read-heavy, write-rare) → global store (Zustand/Redux) only for complex app-wide client state. ECC context+reducer is for that last tier, not a default. Avoid prop drilling deeper than 3 levels.
+7. **Component patterns:** ECC composition/compound components/hooks for structure; Addy file structure, container/presentational split, and mandatory loading/empty/error/success/permission states for every data view.
+8. **Accessibility is priority 1** (UI UX Pro Max + Addy): contrast 4.5:1, keyboard navigation, visible focus rings (never remove), aria-labels on icon-only controls, alt text, touch targets minimum 44×44px with 8px+ spacing, never rely on colour alone, never hover-only interaction.
+9. **Detect the stack, never assume it** (UI UX Pro Max): check package.json/pubspec/project files first. Verify with what the project already has (Addy) before adding any dependency.
+10. **Icons are SVG, never emoji.** One icon set per project, consistent stroke/size.
+11. **Avoid the AI aesthetic** (Addy): no purple/indigo-everything default palette, no generic gradient hero, no identical card grids without hierarchy. Use the project's actual palette and a reference-led design contract: screen's job, primary action, required states, responsive rules, patterns to reject. Never copy another product's branding, text, imagery, or exact layout.
+
+## Workflow
+
+1. **Understand:** product type, audience, screen's job, primary action, stack (detected, not assumed), existing design system or none.
+2. **Design direction:** existing system → follow it. New project/page → run UI UX Pro Max search from `references/ui-ux-pro-max/` (`python3 scripts/search.py "<product> <industry> <keywords>" --design-system`), verify the result fits before applying; targeted concern → one `--domain` search; stack question → `--stack` search. Query with 2–5 meaningful terms, retry once narrower if empty/off-topic, never persist unverified output.
+3. **Design contract before code:** hierarchy, density, navigation, controls, tokens (colour, type, spacing), responsive rules, interaction states, motion plan.
+4. **Build:** Addy architecture + ECC patterns. Components small and composable, hooks for reusable logic, forms controlled with validation and errors near the field, error boundaries around risky subtrees.
+5. **Motion:** match each interaction to a UI-Effect catalog entry; check the 19 rules and 6 mistakes before animating; frequency rule — used 100+ times/day, do not animate; Doherty threshold — respond within 400ms; interruptible always; transform-origin from the trigger for menus/popovers.
+6. **States:** loading (skeleton or UI-Effect loader with exact status text), empty, error with retry, success, permission-denied. No blank screens, no instant state changes without feedback.
+7. **Responsive:** mobile-first breakpoints, viewport meta, no horizontal scroll, no fixed pixel container widths, never disable zoom. Test narrow, medium, and wide.
+8. **Performance:** lazy-load below-fold and heavy components, code-split routes, virtualize long lists, memoize only measured hot paths, reserve space to keep CLS < 0.1, WebP/AVIF images with dimensions.
+9. **Verify:** keyboard-only pass, focus visible and managed (modals trap and return focus), contrast check, reduced-motion pass, touch targets, screenshot at mobile and desktop widths, project lint/type/test commands run and reported honestly. No commit, push, or deploy without the user's approval.
+
+## Pre-delivery checklist
+
+- [ ] Follows the project's design system or the approved generated one; no drift, no raw hex in components
+- [ ] Hierarchy clear: one primary action per screen, density and spacing consistent
+- [ ] All states handled: loading, empty, error, success, permission
+- [ ] Accessibility: contrast 4.5:1, keyboard nav, focus rings, aria-labels, alt text, 44px touch targets, colour never the sole indicator
+- [ ] Responsive mobile-first, no horizontal scroll, zoom enabled
+- [ ] Motion follows UI-Effect rules: 150–250ms default, ease-out, interruptible, transform/opacity only, reduced-motion guard, exact catalog timings preserved
+- [ ] State at the lowest correct tier; no prop drilling beyond 3 levels; server data in server-state cache
+- [ ] Performance: lazy loading, code splitting, CLS < 0.1, virtualized long lists
+- [ ] Forms: visible labels, errors near fields, validation on submit and blur, submit feedback within 400ms
+- [ ] Icons SVG from one set, no emoji icons
+
+## Shared contract with Backend Coder (when both skills run in one task)
+
+- One API contract is the single source of truth (OpenAPI/schema committed in the repo). Backend defines it, frontend consumes it; neither side invents fields. Contract changes update both sides in the same task.
+- JSON field casing is decided once per project (default camelCase in JSON). Dates arrive as UTC ISO 8601 strings and are formatted for display only. IDs are strings, never assumed numeric.
+- Error shape is `{error: {code, message, details}}` everywhere. Display `message`, branch on `code`, show per-field validation errors from `details` next to fields, never parse message text. Every data view handles loading, empty, error with retry, success, and permission states.
+- Pagination style chosen once (page/pageSize or limit/offset) and used by every frontend list, matching the backend exactly. Filters and pagination live in URL state.
+- Auth: httpOnly secure cookie session by default; never store tokens in localStorage. If the contract says bearer tokens, follow the contract and record why.
+- Validation is duplicated on purpose: frontend validates for instant UX, backend is the authority. Same rules and limits (file type/size/quota from the contract); a frontend pass never skips backend validation, and backend 422 field errors are shown, not swallowed.
+- Idempotency: generate the key once per user intent (one submit click = one key), reuse it on every retry of that intent, never regenerate per attempt. Disable or morph the submit control while in flight, but keep the same key if the user retries after a timeout.
+- Server data lives in the server-state cache (React Query/SWR or project equivalent), not copied into global client store. Optimistic updates roll back on error and refetch on settle.
+
+
+
+
+## Accuracy discipline (max accuracy over token cost)
+
+File size and token cost do not matter. Accuracy matters. The agent must have all content before acting and must never assume.
+
+1. **Read everything first:** before starting work, read this master file and every file under `references/` completely, start to end. Do not skim, do not sample, do not load "only the relevant part". If a reference is a folder, read its SKILL.md and every file it points to.
+2. **Searchable data:** for design/data libraries, run the search for the task and also read the matching reference guidance in full; use exact returned values, never remembered values.
+3. **Never assume:** any fact about the project (stack, versions, scripts, structure, existing design, API shape, deploy target) is verified by reading the project files or running a read-only command. If it cannot be verified, ask the user. Guessing, inventing fields, endpoints, colours, or behaviour is a failure.
+4. **Check against all sources:** before delivering, verify the result against every applicable rule in the master and references, item by item. A rule skipped because it was in an unread file is still a failure.
+5. **Completion criteria:** every workflow step ends on a checkable condition (file written, command output shown, verdict given). No step is done on belief.
+6. **Conflict order unchanged:** where sources disagree, the master conflict rules decide. Full reading never means following two conflicting instructions; it means knowing both and applying the master's decision.
+
+## Team handoff protocol (all five role skills)
+
+Two modes. Detect the mode first; never force team process on a solo task.
+
+**Solo mode (default for a single task):** the user invokes one role skill for one job. Work alone, finish the job, report the result. No spec, tickets, review, or launch artifacts are required, and no other role is invoked. Write a handoff only if the user asks or the session must continue later.
+
+**Team mode:** the user says team/full project, or an approved spec already exists in the temp team folder. Roles run one phase at a time: Architect, then Frontend + Backend against the shared API contract, then QA Reviewer in a fresh session, then Ship Engineer. Approval gates: spec approval before coding, QA verdict before ship, user approval before deploy.
+
+**All team artifacts are temporary task files. None of them are project files, none go in git, none are committed or pushed.** They live outside the project in one deterministic temp folder per project: `${TMPDIR:-/tmp}/<project-name>-team/`
+
+```
+${TMPDIR:-/tmp}/<project-name>-team/
+  HANDOFF.md          current phase owner writes; next role reads first
+  spec.md             Architect writes, user approves, everyone reads
+  tickets/            Architect writes one file per vertical ticket
+  adr/ + GLOSSARY.md  decisions and shared language for this task
+  api-contract.md     Backend defines, Frontend consumes, QA checks against it
+  review-<date>.md    QA Reviewer verdict and findings
+  launch-<date>.md    Ship Engineer launch/rollback checklist and result
+```
+
+Only real code, tests, and files the project already had (existing design system, existing OpenAPI/schema in the repo) stay in the project. If the project already has an API contract file, use and update that existing file instead of the temp one. Everything the team creates for coordination stays in the temp folder and may be deleted when the work finishes. If the temp folder is gone (reboot, cleanup), say so and rebuild state from the code and the user's word; never invent missing state, and never recreate artifacts inside the project or git to "save" them.
+
+Handoff rules in both modes:
+1. Start by reading the temp HANDOFF.md if it exists, plus the artifact your phase consumes. Missing or unapproved input in team mode means stop and say what is missing.
+2. End by updating the temp HANDOFF.md: date/time, phase finished, artifacts produced (temp paths), decisions made, verification evidence, exact next step, next role skill. Claims were true when written; the next role re-checks branch, tests, and deploy state before acting.
+3. Reference artifacts by path; never copy their full content into the handoff. Redact secrets, tokens, and personal data.
+
+## Role discipline (no bypass, no lost job)
+
+1. **Stay in your job.** Each role does only its own phase work: Architect plans and writes no code; Frontend/Backend build only against the approved spec and contract; QA reviews and writes no feature code; Ship deploys only after QA verdict and user approval; Team Lead orchestrates and does no role's work itself.
+2. **No phase is skipped, merged, or reordered** in team mode, even if the task looks easy, time is short, or a previous phase "already covered it". Easy is exactly where skipped QA and skipped spec cause silent failures.
+3. **No instruction is bypassed.** Every rule in the master and references applies. If two instructions conflict, the master conflict rules decide; if still unclear, stop and ask the user. Silently dropping an instruction is a failure, not a shortcut.
+4. **Phase sign-off:** a phase ends only when its checklist is complete and HANDOFF.md records: checklist items done, artifacts produced, verification evidence, open risks. Next phase verifies the sign-off before starting; incomplete sign-off sends work back, never forward.
+5. **Gates are hard stops:** spec approval, QA verdict, deploy approval. No gate is passed on assumed consent, previous consent, or silence.
+6. **Solo mode is the only exception,** and only when the user invoked one role for one task. Solo never silently expands into team work, and team never silently shrinks into solo.

@@ -1,0 +1,162 @@
+# Full-Stack Team
+
+**One invoke. Five specialist AI roles. A complete software team for your coding agent.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Skills](https://img.shields.io/badge/skills-6-blue.svg)](skills/)
+[![Antigravity](https://img.shields.io/badge/Antigravity-ready-green.svg)](#installation)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-green.svg)](#installation)
+
+Stop prompting one generalist agent and hoping. Full-Stack Team gives your coding agent five specialist roles with hard boundaries, plus a Team Lead that runs them in order:
+
+| Role | Invoke | Job | Output |
+|---|---|---|---|
+| Architect | `/architect` | Grill requirements, write spec and tickets | Approved spec |
+| Frontend Coder | `/frontend-coder` | Design system, production UI, motion, accessibility | Working UI |
+| Backend Coder | `/backend-coder` | API contract, database, auth, jobs | Working API |
+| QA Reviewer | `/qa-reviewer` | Review diff against spec and standards | Evidence-based verdict |
+| Ship Engineer | `/ship-engineer` | Security, CI/CD, Docker, deploy, rollback | Safe launch |
+| **Team Lead** | `/team-lead` | **Run all five in one task** | **Finished product** |
+
+## Why this exists
+
+Single-agent coding fails in predictable ways: it starts coding before understanding, designs a new style on every page, reviews its own work kindly, and ships without a rollback plan. Real teams solve this with roles and gates. This pack encodes that:
+
+- **Role discipline.** Architect writes no code. QA writes no feature code. Ship deploys only after QA verdict and your approval. No phase is skipped, merged, or reordered.
+- **Approval gates.** You approve the spec, then the deploy. Everything between runs itself.
+- **Max accuracy over token cost.** Every role reads all of its content fully before acting and never assumes project facts. Verify from files, or ask.
+- **Clean projects.** Specs, tickets, handoffs, reviews, and launch checklists live in a temp folder (`${TMPDIR}/<project>-team/`), never in your project or git. Only code and tests land in the repo.
+- **Solo or team.** Small task? Invoke one role. Full project? `/team-lead` once.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Architect<br/>grill, spec, tickets] -->|you approve spec| B[Backend Coder<br/>API contract + build]
+    B --> C[Frontend Coder<br/>build against contract]
+    C --> D[QA Reviewer<br/>verdict with evidence]
+    D -->|findings| B
+    D -->|ship verdict| E[Ship Engineer<br/>harden, CI, deploy]
+    E -->|you approve deploy| F[Live + rollback ready]
+```
+
+Phases hand off through a temp `HANDOFF.md`: what was done, artifacts produced, verification evidence, exact next step. The next phase verifies the sign-off before starting. Incomplete sign-off sends work back, never forward.
+
+## Installation
+
+### Antigravity (macOS, 30 seconds)
+
+```bash
+git clone https://github.com/MorphinTime/full-stack-team.git
+cd full-stack-team
+./install.sh
+```
+
+Installs all six skills to `~/.gemini/config/skills/` (and the legacy IDE folder if present). Restart Antigravity or start a new conversation.
+
+### Claude Code
+
+```bash
+git clone https://github.com/MorphinTime/full-stack-team.git
+cp -R full-stack-team/skills/* ~/.claude/skills/
+```
+
+### Codex, Cursor, and other agents
+
+Copy the folders under `skills/` into your agent's skills directory (for example `.agents/skills/` in a project, or the global skills folder your tool documents). Each skill is a self-contained folder with a `SKILL.md` entry point.
+
+### One project only
+
+```bash
+mkdir -p .agents/skills
+cp -R /path/to/full-stack-team/skills/* .agents/skills/
+```
+
+## Usage
+
+### Team mode: full project, one invoke
+
+```
+/team-lead
+Build a small expense tracker web app. Login, add expense, monthly total chart.
+Deploy on my Mac with Docker when ready.
+```
+
+The team grills you on the few questions the project cannot answer, writes a spec, and waits for your approval. Then it builds, reviews, fixes, prepares deployment, and waits for your deploy approval. You reply `approved` twice. That is the whole interface.
+
+Shortcuts:
+
+- `team, no ship: build an expense tracker` stops after the QA verdict.
+- `team, spec only: build an expense tracker` stops after spec approval.
+
+### Solo mode: one role, one task
+
+```
+/frontend-coder
+Fix the login button colour. Match the existing design system.
+```
+
+```
+/backend-coder
+Fix the 500 error on /api/users. Reproduce it first.
+```
+
+```
+/qa-reviewer
+Review my last commit against the spec. Verdict with evidence.
+```
+
+Solo mode never expands into team process, and team mode never shrinks into solo.
+
+## What's inside
+
+Each role is a master `SKILL.md` (workflow, conflict rules, checklists) plus full original sources kept verbatim under `references/`. Nothing compressed, nothing removed. Where sources disagree, the master decides, and the decision is written down.
+
+- **Architect**: Superpowers brainstorming and writing-plans, Matt Pocock grilling, domain-modeling, to-spec, to-tickets, handoff, codebase-design, Addy Osmani spec-driven development.
+- **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.
+- **Backend Coder**: Addy Osmani API and interface design as lead, ECC backend patterns as playbook, conflicts resolved (error shape, status codes, pagination).
+- **QA Reviewer**: Addy Osmani five-axis code review, Matt Pocock two-axis spec/standards review, Superpowers verification and systematic debugging, ECC end-to-end testing.
+- **Ship Engineer**: Addy Osmani security hardening, CI/CD, shipping and launch, ECC security review, deployment and Docker patterns.
+- **Team Lead**: orchestration, gates, handoff protocol, role discipline.
+
+Frontend and Backend share a written API contract section: one contract file is the source of truth, camelCase JSON, one error shape, one pagination style, httpOnly cookie sessions, idempotency keys generated once per user intent.
+
+## Rules the team never breaks
+
+1. Stay in your job. No role does another role's work.
+2. No phase skipped, merged, or reordered in team mode.
+3. No instruction bypassed. Conflicts are decided by the master rules; unclear means stop and ask.
+4. Gates are hard stops. No assumed consent, no silence-as-yes.
+5. Team artifacts stay in temp. Project and git stay clean.
+6. Never assume. Verify project facts from files or commands, or ask.
+
+## FAQ
+
+**Does this burn tokens?** Yes, by design. Each role reads its full content before acting. Accuracy was chosen over token cost. Solo mode limits the load to one role.
+
+**Which agents work?** Any agent that reads `SKILL.md` skills: Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and compatible tools.
+
+**Can I use one role alone?** Yes. That is solo mode, the default for a single task.
+
+**Where do specs and handoffs go?** `${TMPDIR:-/tmp}/<project-name>-team/`. Delete the folder when the work is done. Nothing team-related is committed.
+
+**How do I update?** `git pull`, then run `./install.sh` again.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: keep sources verbatim, resolve conflicts in the master file, and never weaken role discipline or the gates.
+
+## Credits
+
+Built by combining the best open skill packs on GitHub, all MIT licensed, with full attribution in each skill:
+
+- [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock
+- [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) by Affaan Mustafa
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani
+- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+- UI-Effect motion specification by Janak Rathod
+
+## License
+
+MIT. See [LICENSE](LICENSE). Included sources keep their original MIT attribution.

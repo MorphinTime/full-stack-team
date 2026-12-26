@@ -1,6 +1,6 @@
 ---
 name: frontend-coder
-description: Frontend coder: design and build production UI, components, motion, accessibility, when the user picks that direction.
+description: Frontend coder: design and build production UI, components, motion, accessibility, solo, or as Frontend phase in team.
 ---
 
 # Frontend Coder

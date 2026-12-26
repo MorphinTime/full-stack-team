@@ -1,6 +1,6 @@
 ---
 name: backend-coder
-description: Backend coder: design and build APIs, database, auth, jobs, when the user picks that direction.
+description: Backend coder: design and build APIs, database, auth, jobs, solo, or as Backend phase in team.
 ---
 
 # Backend Coder

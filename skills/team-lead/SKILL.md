@@ -1,6 +1,6 @@
 ---
 name: team-lead
-description: Team lead: ask direction and mode, then run the five-role team in one task, Architect to Ship, with approval gates.
+description: Team lead: ask mode only, then run the five-role team in one task, Architect to Ship, with approval gates.
 ---
 
 # Team Lead

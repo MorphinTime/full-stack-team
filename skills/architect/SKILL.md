@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Architect: grill, write spec and tickets, hand off to coders, when the user picks that direction.
+description: Architect: grill, write spec and tickets, hand off to coders, solo, or as Architect phase in team.
 ---
 
 # Architect

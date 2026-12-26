@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4 - 2026-12-26
+
+- Skill descriptions aligned with mode-only question: Team Lead description no longer says ask direction and mode. No behaviour change. Real test on PDFpack (88K lines): solo modes loaded 56K/74K/128K bytes, team modes 146K/172K/373K bytes, same correct result in all six runs.
+
 ## 1.4.3 - 2026-12-26
 
 - Team Lead invocation also picks direction: full team to deploy. It no longer asks A/B/C; it asks only mode 1 Token efficiency, 2 Balance, or 3 Task accuracy, same as solo skills. Plain words "no deploy", "spec only", "hotfix", or one role only still switch.

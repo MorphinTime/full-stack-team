@@ -48,3 +48,5 @@ Deploy on my Mac with Docker when ready.
 - `team, spec only: build an expense tracker` stops after spec approval, before tickets.
 - `team, hotfix: auth bypass on /api/login, production` reproduce first, light hotfix spec, focused QA, deploy gate, post-incident follow-up.
 - A role skill invoked directly asks only mode: 1 Token efficiency, 2 Balance, 3 Task accuracy. Team Lead invoked means full team to deploy and also asks only mode; say "no deploy" or "spec only" in plain words to stop earlier. No shortcut needs memorising. Modes 1-2 are compressed; mode 3 Task accuracy loads every original skill file of the role, exact word to word, so it costs far more tokens, especially Frontend and full team.
+
+QA example: `/qa-reviewer` on a branch diff first runs Open Code Review delegate preview to list every reviewable file, reviews each one, and reports coverage (for example 12/12 files, 100%) with line-level findings and one verdict. Needs `ocr` CLI; without it, coverage is manual and stated as such.

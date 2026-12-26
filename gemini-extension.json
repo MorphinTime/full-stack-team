@@ -1,6 +1,6 @@
 {
   "name": "full-stack-team",
   "description": "One invoke. Five specialist AI roles. A complete software team for your coding agent: Architect, Frontend, Backend, QA, Ship, plus Team Lead orchestrator.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "contextFileName": "GEMINI.md"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 - 2026-12-27
+
+Docs sync: GEMINI.md and docs/EXAMPLES.md now describe QA Reviewer's Open Code Review delegate coverage, matching README, WORKFLOW, CHANGELOG, and the QA skill.
+
 ## 1.5.0 - 2026-12-27
 
 QA Reviewer upgraded with Alibaba Open Code Review (delegate mode). Its skill is included verbatim under `skills/qa-reviewer/references/alibaba-open-code-review-delegate/` (Apache 2.0). QA now fixes the reviewable file list deterministically with `ocr delegate preview`, resolves per-file rules with `ocr delegate rule`, marks every file reviewed or skipped with reason, and reports total/reviewed/skipped files and coverage rate in the verdict, with line-level findings. Delegate mode uses the host agent model, no extra API key; requires `ocr` CLI (`npm install -g @alibaba-group/open-code-review`) and Git >= 2.41, with a stated manual-coverage fallback when the CLI is unavailable. Mode 3 reads it exact word to word with every other QA original (now 10); modes 1-2 compressed routing unchanged.

@@ -222,16 +222,24 @@ After designing or changing an API, verify:
 
 
 
-## Accuracy discipline (max accuracy over token cost)
+## Source routing
 
-File size and token cost do not matter. Accuracy matters. The agent must have all content before acting and must never assume.
+This role is one master file with no `references/` tree. The master is the deciding source; read it fully, then map the codebase and read only the touched files, neighbours, and tests.
 
-1. **Read everything first:** before starting work, read this master file and every file under `references/` completely, start to end. Do not skim, do not sample, do not load "only the relevant part". If a reference is a folder, read its SKILL.md and every file it points to.
-2. **Searchable data:** for design/data libraries, run the search for the task and also read the matching reference guidance in full; use exact returned values, never remembered values.
-3. **Never assume:** any fact about the project (stack, versions, scripts, structure, existing design, API shape, deploy target) is verified by reading the project files or running a read-only command. If it cannot be verified, ask the user. Guessing, inventing fields, endpoints, colours, or behaviour is a failure.
-4. **Check against all sources:** before delivering, verify the result against every applicable rule in the master and references, item by item. A rule skipped because it was in an unread file is still a failure.
-5. **Completion criteria:** every workflow step ends on a checkable condition (file written, command output shown, verdict given). No step is done on belief.
-6. **Conflict order unchanged:** where sources disagree, the master conflict rules decide. Full reading never means following two conflicting instructions; it means knowing both and applying the master's decision.
+## Accuracy discipline (token-smart, no accuracy loss)
+
+Accuracy comes from the right rules plus verified facts, not from loading every file. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
+
+1. **Master always, fully:** read this master file start to end before acting. It holds the conflict rules, routing table, and checklists.
+2. **Route first, then read:** identify the task branch in the source routing table and name the deciding source in the handoff. Read that source's `SKILL.md` fully. If the source is a folder, follow only the pointers that match this branch, and search inside the folder for the task's keywords and read the matching files fully. Never read a whole `references/` tree.
+3. **Supporting sources on evidence:** load a supporting source only when the routing table names it for this branch, the deciding source points to it, or a gap appears. Same rule: its `SKILL.md` fully, matching files only, never the tree.
+4. **Escalate instead of assuming:** if the routed sources do not answer a question the task depends on, search the remaining references and read the matches. If it still cannot be verified, ask the user. Guessing, inventing fields, endpoints, colours, or behaviour is a failure.
+5. **Searchable data is searched, not read:** for design/data libraries, run the search for the task and use exact returned values, never remembered values.
+6. **Map the codebase, then read:** start from the file tree (`git ls-files`), search, or a code index. Read the files the task touches, their direct neighbours, and their tests. In a large file, read the relevant sections or selectors, not the whole file. Never read `node_modules/`, `.next/`, `.venv/`, `data/`, `dist/`, `build/`, `.git/`, lockfiles, or binaries unless the task is about them.
+7. **Never re-read:** content already loaded in this session is not loaded again in a later phase or fix loop. The handoff carries decisions and paths. Re-read only what changed: the fix diff, the updated spec section, the edited file.
+8. **Check before delivering:** verify the result against the master checklist and the routed sources, item by item. If a checklist item points at a source not yet loaded, load it then and check. A skipped applicable rule is a failure; an unloaded irrelevant rule is not.
+9. **Completion criteria:** every workflow step ends on a checkable condition (file written, command output shown, verdict given). No step is done on belief.
+10. **Conflict order unchanged:** where sources disagree, the master conflict rules decide.
 
 ## Team handoff protocol (all five role skills)
 

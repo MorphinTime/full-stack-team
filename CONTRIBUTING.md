@@ -7,7 +7,7 @@ Thanks for helping improve Full-Stack Team.
 1. **Sources stay verbatim.** Reference material under `skills/*/references/` is copied exactly from its upstream MIT-licensed source. Do not edit, compress, or summarise it. Update it by re-copying from upstream and noting the source commit.
 2. **Conflicts are resolved in the master.** If two sources disagree, the decision goes in the role's master `SKILL.md` conflict rules, with the reason. Never leave two opposite instructions standing.
 3. **Role discipline is not negotiable.** No change may let a role skip a phase, bypass a gate, do another role's job, or write team artifacts into a project or git.
-4. **Accuracy over tokens.** Do not trim instructions to save tokens. Add clarity, checklists, and completion criteria instead.
+4. **Accuracy without waste.** Do not trim instructions to save tokens; route loading instead. Masters and routed sources are read fully, reference trees are searched, and escalation loads more on evidence.
 5. **Never assume.** Instructions must tell the agent to verify project facts from files or commands, or ask the user.
 
 ## Making a change

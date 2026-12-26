@@ -28,7 +28,7 @@ Real teams avoid this with roles and gates, so I encoded that:
 
 - The Architect plans and writes no code. QA reviews and writes no feature code. Ship deploys only after a QA verdict and your approval. No phase gets skipped because the task looks easy.
 - You approve two things: the spec, then the deploy. Everything between runs itself.
-- Each role reads all of its instructions before acting and checks project facts from files instead of guessing. This costs tokens. I chose accuracy anyway.
+- Each role reads its master instructions fully, then routes to the one source that decides its task branch and reads that fully. It checks project facts from files instead of guessing. Accuracy without loading everything.
 - Specs, tickets, handoffs, and reviews live in a temp folder (`${TMPDIR}/<project>-team/`). Your project and git stay clean. Only code and tests land in the repo.
 - Small task? Invoke one role. Full project? `/team-lead` once.
 
@@ -166,11 +166,15 @@ Accuracy is the priority, but waste is still engineered out:
 - **No duplicated rules.** A rule lives in one master file or one reference, never both, so context is never spent twice on the same instruction.
 - **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
 
-The honest trade-off: inside its phase, a role reads all of its content fully. That costs tokens and buys accuracy: no skipped rules, no assumed facts.
+- **Routed loading, not everything loading.** A role reads its master fully, then the deciding source for its task branch. Other sources stay on disk and load only when the task needs them. In v1.2.0 every role read every reference: one real team task on an 87K-line codebase burned 372K tokens, and Frontend Coder's reference tree alone was ~482K tokens. Routed loading cuts a typical frontend branch to roughly 10K tokens of instructions, with the same rules deciding the work.
+- **Map the codebase, then read.** Search and file tree first; read touched files, neighbours, and tests. No whole-codebase reads, no `node_modules`, no lockfiles.
+- **No re-reads.** A later phase or fix loop re-reads only what changed, not the whole spec, diff, or skill again.
+
+The honest trade-off: if routed sources cannot answer a question the task depends on, the role escalates and loads more, or asks you. It never guesses to save tokens.
 
 ## FAQ
 
-**Does this burn tokens?** Yes. Each role reads its full instructions before acting, and I chose accuracy over token cost. Solo mode keeps the load to one role, which is where most day-to-day work happens anyway.
+**Does this burn tokens?** Team mode costs more than solo, because five roles run in order. Since v1.3.0 each role loads its master plus the routed source for its branch, not its whole reference tree, and reads only the codebase files the task touches. Solo mode keeps the load to one role, which is where most day-to-day work happens anyway.
 
 **Which agents work?** Any agent that reads `SKILL.md` skills: Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and compatible tools.
 

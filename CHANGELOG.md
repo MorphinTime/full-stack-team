@@ -1,11 +1,15 @@
 # Changelog
 
+## 1.4.1 - 2026-12-26
+
+- Docs sync only, no skill behaviour change: README, EXAMPLES, and CHANGELOG wording aligned with v1.4.0 (single-component exemption naming, shortcuts marked optional and never required, no task-size assumptions).
+
 ## 1.4.0 - 2026-12-26
 
 - Work mode choice before every task. Token efficiency is subjective and changes person to person and task to task, so no mode is hardcoded or assumed. The agent asks: 1 Token efficiency, 2 Balance, 3 Task accuracy, then waits.
-  - Mode 1: routed deciding source only, supporting sources on evidence gap, light spec when eligible, small-fix exemptions, reference search cap 5 files, codebase neighbours depth 1, concise reports.
+  - Mode 1: routed deciding source only, supporting sources on evidence gap, light spec when eligible, objective exemptions, reference search cap 5 files, codebase neighbours depth 1, concise reports.
   - Mode 2: deciding source plus supporting sources where the branch touches them, spec tier by criteria, neighbours depth 1 and wider on evidence.
-  - Mode 3: every touched-branch source read fully, no light spec, no small-fix exemption, full grilling, search cap 15 files, neighbours depth 2, extra verification pass. Still never bulk-reads a whole references tree or dependency/build/data folders.
+  - Mode 3: every touched-branch source read fully, no light spec, no objective exemption, full grilling, search cap 15 files, neighbours depth 2, extra verification pass. Still never bulk-reads a whole references tree or dependency/build/data folders.
 - Direction is asked the same way, in the same question: A full team to deploy, B team no deploy, C spec only, D one role only. Reply like `2B`. Shortcuts are hard to remember, so they are optional and never required; plain words count.
 - Small/big task categories removed. Task size is subjective, so the agent never classifies a task by size or recommends solo/team from size; the user direction answer decides. Objective criteria stay (for example the single-component Hallmark exemption: one component/property, no layout/headline/theme change).
 - Real-test fixes (all 3 modes run end to end, solo and team, same tasks): solo skills ask direction and mode in the same question; mode precedence over accuracy defaults stated; supporting sources load only on stack match; advance-approval and open-grill-question protocol; spec must state the UI-backend integration seam; Hallmark existing-system waiver and exemption boundary (new form/region lints, new element in existing section exempt); no invented CTA; browser-unavailable marked waived-by-environment; QA no-diff fallback; light-spec criteria decidable from repo behaviour count as known; role-discipline numbering fixed.

@@ -42,7 +42,7 @@ Deploy on my Mac with Docker when ready.
 5. Ship hardens, sets up CI and Docker, writes the launch and rollback checklist with the exact commit, branch, and target.
 6. You reply `approved deploy <commit> to <target>`. It commits/pushes inside that plan, deploys, verifies live behaviour, and reports with the rollback path.
 
-## Team shortcuts
+## Team shortcuts (optional, never required)
 
 - `team, no ship: build an expense tracker` stops after the QA verdict.
 - `team, spec only: build an expense tracker` stops after spec approval, before tickets.

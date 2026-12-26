@@ -30,7 +30,7 @@ Real teams avoid this with roles and gates, so I encoded that:
 - You approve two things: the spec, then the deploy. Between gates the team runs itself, asking only what the project cannot answer.
 - Each role reads its master instructions fully, then routes to the one source that decides its task branch and reads that fully. It checks project facts from files instead of guessing. Accuracy without loading everything.
 - Specs, tickets, handoffs, and reviews live in a temp folder (`${TMPDIR}/<project>-team/`). Your project and git stay clean. Only code and tests land in the repo.
-- Small task? Invoke one role. Full project? `/team-lead` once.
+- Describe the task in plain words. The agent asks direction and mode; no task-size judgement, no shortcuts to memorise.
 
 ## How it works
 
@@ -55,7 +55,7 @@ Phases hand off through a temp `HANDOFF.md`: what was done, artifacts produced, 
 /plugin install full-stack-team@morphintime
 ```
 
-Then invoke `/full-stack-team:team-lead` for a full project, or one role solo, for example `/full-stack-team:frontend-coder`.
+Then invoke `/full-stack-team:team-lead` and answer the direction and mode question, or invoke one role directly, for example `/full-stack-team:frontend-coder`.
 
 ### Gemini CLI extension
 
@@ -99,7 +99,7 @@ cp -R /path/to/full-stack-team/skills/* .agents/skills/
 
 ## Usage
 
-### Team mode: full project, one invoke
+### Team mode: one invoke
 
 ```
 /team-lead
@@ -167,6 +167,7 @@ Accuracy is the priority, but waste is still engineered out:
 - **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
 
 - **Light spec and hotfix paths.** A fully specified task skips grilling for a one-page light spec. `team, hotfix:` runs an urgent path that still requires reproduce evidence, a QA verdict, and deploy approval. Small frontend fixes skip the Hallmark lint load.
+- **No shortcuts to memorise. You pick direction and mode, every task.** Describe the task in plain words. Before work begins the agent asks one simple question: direction (full team to deploy, team no deploy, spec only, one role only) and mode (1 Token efficiency, 2 Balance, 3 Task accuracy). Reply like `2B`. Shortcuts still work if you know them, but are never required. Gates, tests, and verification are never skipped in any mode.
 - **Routed loading, not everything loading.** A role reads its master fully, then the deciding source for its task branch. Other sources stay on disk and load only when the task needs them. In v1.2.0 every role read every reference: one real team task on an 87K-line codebase burned 372K tokens, and Frontend Coder's reference tree alone was ~482K tokens. Routed loading cuts a typical frontend branch to roughly 10K tokens of instructions, with the same rules deciding the work.
 - **Map the codebase, then read.** Search and file tree first; read touched files, neighbours, and tests. No whole-codebase reads, no `node_modules`, no lockfiles.
 - **No re-reads.** A later phase or fix loop re-reads only what changed, not the whole spec, diff, or skill again.
@@ -179,7 +180,7 @@ The honest trade-off: if routed sources cannot answer a question the task depend
 
 **Which agents work?** Any agent that reads `SKILL.md` skills: Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and compatible tools.
 
-**Can I use one role alone?** Yes. That is solo mode, the default for a single task.
+**Can I use one role alone?** Yes. Pick direction D, or invoke that role directly. Task size never decides for you.
 
 **Where do specs and handoffs go?** `${TMPDIR:-/tmp}/<project-name>-team/`. Delete the folder when the work is done. Nothing team-related is committed.
 

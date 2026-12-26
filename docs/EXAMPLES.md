@@ -27,7 +27,7 @@ Review my last commit against the spec. Verdict with evidence.
 
 Two-axis review (spec and standards), tests run, findings categorised by severity, one verdict: ship, ship with fixes, or do not ship.
 
-## Team: full project
+## Team
 
 ```
 /team-lead
@@ -47,3 +47,4 @@ Deploy on my Mac with Docker when ready.
 - `team, no ship: build an expense tracker` stops after the QA verdict.
 - `team, spec only: build an expense tracker` stops after spec approval, before tickets.
 - `team, hotfix: auth bypass on /api/login, production` reproduce first, light hotfix spec, focused QA, deploy gate, post-incident follow-up.
+- Any task starts with one question: direction (A full team to deploy, B team no deploy, C spec only, D one role only) and mode (1 Token efficiency, 2 Balance, 3 Task accuracy). Reply like `2B`, or in plain words. No shortcut needs memorising.

@@ -1,6 +1,6 @@
 ---
 name: backend-coder
-description: Backend coder: design and build APIs, database, auth, jobs. Single backend/API task; full project or feature goes to team-lead.
+description: Backend coder: design and build APIs, database, auth, jobs, when the user picks that direction.
 ---
 
 # Backend Coder
@@ -228,6 +228,19 @@ This role is one master file with no `references/` tree. The master is the decid
 
 ## Accuracy discipline (token-smart, no accuracy loss)
 
+**Direction and work mode, ask before the task begins.** Direction A/B/C means hand the task to Team Lead and follow its chain; direction D means this role works alone. Plain-word answers count the same. Token efficiency is subjective; it changes person to person and task to task, so no mode is hardcoded and no mode is assumed. Unless the user already named a mode in the invoke (`mode 1/2/3`, `token efficiency`, `balance`, `task accuracy`) or set a standing preference in project instructions, ask exactly this, then wait for the reply:
+
+> Before I start, pick direction and mode. Reply like `2D`.
+> Direction: A Full team to deploy · B Team, no deploy · C Spec only · D One role only
+> Mode: 1 Token efficiency · 2 Balance · 3 Task accuracy
+
+- **1 Token efficiency:** routed deciding source only; supporting sources only on an evidence gap; light spec when eligible; objective exemptions apply; reference search cap 5 files; codebase neighbours depth 1; concise reports.
+- **2 Balance:** routed deciding source, plus supporting sources when the branch touches them; spec tier by criteria; exemptions only where this skill already allows them; neighbours depth 1, wider on evidence.
+- **3 Task accuracy:** every source whose branch the task touches, read fully; no light spec and no single-component exemption; full grilling of unanswered questions; reference search cap 15 files; codebase neighbours depth 2; extra verification pass before sign-off. Still never bulk-read a whole `references/` tree, `node_modules`, `.next`, `.venv`, `data/`, lockfiles, or binaries: accuracy comes from relevant evidence, not volume.
+
+Mode precedence: where this mode block and the accuracy rules below disagree (supporting-source loading, search cap, neighbours depth, light spec, objective exemptions), the chosen mode wins. Supporting sources load only when their stack/framework matches repo evidence; a stack mismatch is marked `n/a: stack` and the source is not loaded, in every mode. In every mode: never trust without evidence, never assume; gates, tests, and verification are never skipped to save tokens. Record the chosen mode and the user's words in the load manifest (team: HANDOFF.md). One choice covers the whole task and every phase; never re-ask inside the task. A new task asks again, unless the user says `always <mode>`, which is then their standing preference until they change it. If the user refuses to pick, ask once more with the same three options; never pick for them. Shortcuts are hard to remember, so never require them: plain words count. If the task outgrows this one role, ask direction directly in the same simple style (stay solo, or switch to full team) instead of expecting a shortcut.
+
+
 Never trust without evidence, never assume. Accuracy comes from the right rules plus verified facts, not from loading every file. Label estimates as estimates and unknowns as unknowns in every report. Loading irrelevant references costs tokens and pushes the rules that matter out of attention. Nothing is deleted: every source stays on disk and is loaded the moment the task needs it.
 
 1. **Master always, fully:** read this master file start to end before acting. It holds the conflict rules, routing table, and checklists.
@@ -240,15 +253,15 @@ Never trust without evidence, never assume. Accuracy comes from the right rules 
 8. **Check before delivering:** verify the result against the master checklist and the routed sources, item by item. If a checklist item points at a source not yet loaded, load it then and check. A skipped applicable rule is a failure; an unloaded irrelevant rule is not.
 9. **Completion criteria:** every workflow step ends on a checkable condition (file written, command output shown, verdict given). No step is done on belief.
 10. **Conflict order unchanged:** where sources disagree, the master conflict rules decide.
-11. **Proportionality:** workflow steps and checklist items apply to the routed branch. Mark non-applicable items `n/a: <reason>` in the report or sign-off instead of silently skipping or forcing them. A small fix does not trigger a full design contract, full lint flow, or full launch checklist. If a verification tool (browser, staging, test runner) is unavailable, say so plainly and verify the best available way; never claim a check happened that did not.
+11. **Proportionality:** workflow steps and checklist items apply to the routed branch. Mark non-applicable items `n/a: <reason>` in the report or sign-off instead of silently skipping or forcing them. A change whose evidence touches one branch does not trigger a full design contract, full lint flow, or full launch checklist. If a verification tool (browser, staging, test runner) is unavailable, say so plainly and verify the best available way; never claim a check happened that did not.
 
 ## Team handoff protocol (all five role skills)
 
 Two modes. Detect the mode first; never force team process on a solo task.
 
-**Solo mode (default for a single task):** the user invokes one role skill for one job. Work alone, finish the job, report the result, and name the deciding source in the report. No spec, tickets, review, launch artifacts, or HANDOFF.md are required, and no other role is invoked. Prerequisites from other roles (approved spec, QA verdict) do not apply in solo mode; the user's direct instruction is the gate. Commit, push, deploy, DNS, migration, secret rotation, and destructive actions still need explicit approval in this session. If the task clearly needs another role, say which role and why, and ask before expanding; never silently expand. QA in solo mode fixes code only if the user asked for a fix, and says so in the report; otherwise it delivers diagnosis and verdict only.
+**Solo mode:** the user picked direction D (one role only) or invoked one role skill directly. Task size is subjective, so never classify a task as small or big to decide direction; the user decides. Work alone, finish the job, report the result, and name the deciding source in the report. No spec, tickets, review, launch artifacts, or HANDOFF.md are required, and no other role is invoked. Prerequisites from other roles (approved spec, QA verdict) do not apply in solo mode; the user's direct instruction is the gate. Commit, push, deploy, DNS, migration, secret rotation, and destructive actions still need explicit approval in this session. If the task clearly needs another role, say which role and why, and ask before expanding; never silently expand. QA in solo mode fixes code only if the user asked for a fix, and says so in the report; otherwise it delivers diagnosis and verdict only.
 
-**Team mode:** the user says team/full project, or confirms continuing an existing spec that HANDOFF.md shows belongs to the current task. A leftover spec or handoff from another task never triggers team mode: say in one line that it looks stale and run solo. Roles run one phase at a time: Architect, then the build side(s) the approved spec touches, then QA Reviewer as a fresh-eyes phase, then Ship Engineer. QA fresh-eyes means: judge only from spec, diff, and test evidence, not build-phase reasoning; if the host supports subagents, run QA as a fresh subagent, otherwise state in the verdict that review was same-session. Approval gates: spec approval before tickets and coding, QA verdict before ship, user approval before deploy.
+**Team mode:** the user picked direction A, B, or C, or confirms continuing an existing spec that HANDOFF.md shows belongs to the current task. A leftover spec or handoff from another task never triggers team mode: say in one line that it looks stale and run solo. Roles run one phase at a time: Architect, then the build side(s) the approved spec touches, then QA Reviewer as a fresh-eyes phase, then Ship Engineer. QA fresh-eyes means: judge only from spec, diff, and test evidence, not build-phase reasoning; if the host supports subagents, run QA as a fresh subagent, otherwise state in the verdict that review was same-session. Approval gates: spec approval before tickets and coding, QA verdict before ship, user approval before deploy.
 
 **Gate records:** every gate approval is appended to HANDOFF.md with gate name, date/time, exact artifact path, the artifact's version or hash line, and the user's approving words. A change to scope, contract, data model, cost, or deploy target after approval voids that gate and needs fresh approval. No gate passes on assumed consent, previous consent, or silence.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-12-26
+
+- Frontend Coder upgraded with Taste Skill (art direction, reference images, browser preview gate), Hallmark (anti-AI-slop lint in a real browser), and Emil Kowalski motion craft rules. Full instruction text kept under references; reference image assets excluded for repo size. Existing design system still wins; new sources apply to new pages and explicit redesigns.
+
 ## 1.1.0 - 2026-12-26
 
 - Packaged as a plugin named `full-stack-team`: Claude Code plugin and marketplace manifests, Gemini CLI extension manifest. Skills inside unchanged: team-lead, architect, frontend-coder, backend-coder, qa-reviewer, ship-engineer. Solo and team modes work as before.

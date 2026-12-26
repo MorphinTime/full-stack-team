@@ -55,6 +55,16 @@ These rules resolve every overlap between the four sources. Where a reference di
 - [ ] Forms: visible labels, errors near fields, validation on submit and blur, submit feedback within 400ms
 - [ ] Icons SVG from one set, no emoji icons
 
+## Design upgrade sources (Taste, Hallmark, Emil)
+
+Three sources added in plugin v1.2.0, full text under `references/taste-skill/`, `references/hallmark/`, `references/emil-kowalski/` (reference image assets excluded for repo size; all instructions, scripts, and libraries kept):
+
+1. **Art direction first (Taste):** before building a new page, pick an art direction and work from reference images or a named reference. Generic layout with swapped colours is a failure.
+2. **Browser preview gate (Taste + Hallmark):** before declaring UI done, render the page in a real browser at mobile and desktop widths and look at it. Code-only verification is not done.
+3. **Anti-slop lint (Hallmark):** run the Hallmark checks against machine-made tells: eyebrow above every heading, tracked-capital labels, one coloured word in a headline, repetitive headlines, empty frames, hero that misses its screen. Findings are fixed or explicitly waived by the user, never silently shipped.
+4. **Motion craft (Emil):** ease-out on enter, never scale from 0, every button has an active state, animate only with purpose, and know when not to animate. Where Emil and UI-Effect disagree on a micro-interaction, UI-Effect exact catalog timings win; Emil wins on general motion judgement.
+5. **Existing design system still wins.** Taste and Hallmark themes apply to new pages or explicit redesigns only. They never restyle an existing product mid-project without user approval.
+
 ## Shared contract with Backend Coder (when both skills run in one task)
 
 - One API contract is the single source of truth (OpenAPI/schema committed in the repo). Backend defines it, frontend consumes it; neither side invents fields. Contract changes update both sides in the same task.

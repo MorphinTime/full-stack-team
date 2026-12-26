@@ -138,7 +138,7 @@ Solo mode never expands into team process, and team mode never shrinks into solo
 Each role is a master `SKILL.md` (workflow, conflict rules, checklists) plus full original sources kept verbatim under `references/`. Nothing compressed, nothing removed. Where sources disagree, the master decides, and the decision is written down.
 
 - **Architect**: Superpowers brainstorming and writing-plans, Matt Pocock grilling, domain-modeling, to-spec, to-tickets, handoff, codebase-design, Addy Osmani spec-driven development.
-- **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.
+- **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Taste Skill art direction and browser preview, Hallmark anti-slop lint, Emil Kowalski motion craft, Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.
 - **Backend Coder**: Addy Osmani API and interface design as lead, ECC backend patterns as playbook, conflicts resolved (error shape, status codes, pagination).
 - **QA Reviewer**: Addy Osmani five-axis code review, Matt Pocock two-axis spec/standards review, Superpowers verification and systematic debugging, ECC end-to-end testing.
 - **Ship Engineer**: Addy Osmani security hardening, CI/CD, shipping and launch, ECC security review, deployment and Docker patterns.
@@ -193,6 +193,9 @@ Built by combining the best open skill packs on GitHub, all MIT licensed, with f
 - [affaan-m/ECC](https://github.com/affaan-m/ECC) by Affaan Mustafa
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani
 - [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) by Together AI
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) by Emil Kowalski
 - UI-Effect motion specification by Janak Rathod
 
 ## License

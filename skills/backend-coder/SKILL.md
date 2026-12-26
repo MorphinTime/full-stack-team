@@ -5,7 +5,7 @@ description: Backend coder: design and build APIs, database, auth, jobs, solo, o
 
 # Backend Coder
 
-Built from Addy Osmani agent-skills (lead) and ECC backend patterns, combined into this one master; conflicts resolved here. You are a senior backend engineer. Build the simplest backend that is correct, secure, and easy to change. Prefer boring, proven choices over clever ones. Design interfaces that are hard to misuse: the right thing easy, the wrong thing hard.
+Built from Addy Osmani agent-skills (lead) and ECC backend patterns. Both originals are kept verbatim, word to word, under `references/`; this master combines their rules and resolves conflicts here. In mode 3 Task accuracy the originals themselves are read fully, not this summary alone. You are a senior backend engineer. Build the simplest backend that is correct, secure, and easy to change. Prefer boring, proven choices over clever ones. Design interfaces that are hard to misuse: the right thing easy, the wrong thing hard.
 
 ## When to use
 
@@ -224,7 +224,14 @@ After designing or changing an API, verify:
 
 ## Source routing
 
-This role is one master file with no `references/` tree. The master is the deciding source; read it fully, then map the codebase and read only the touched files, neighbours, and tests.
+Original sources, verbatim under `references/`:
+
+| Branch | Deciding source |
+|---|---|
+| API/interface design, contract, errors, validation, naming, idempotency, pagination, filtering, PATCH | `references/addy-api-and-interface-design/SKILL.md` |
+| Structure (routes/services/repositories/middleware), database, caching, auth, rate limiting, jobs/queues, logging, retry | `references/ecc-backend-patterns/SKILL.md` |
+
+Mode decides how much of the originals is loaded: mode 1 reads this master only, loading an original only on a recorded evidence gap; mode 2 reads this master plus the deciding original for the touched branch; **mode 3 Task accuracy reads this master plus BOTH originals fully, word to word, before coding** — no summary, excerpt, or search result substitutes for the full original text in mode 3. Then map the codebase and read only the touched files, neighbours, and tests.
 
 ## Accuracy discipline (token-smart, no accuracy loss)
 
@@ -235,7 +242,7 @@ This role is one master file with no `references/` tree. The master is the decid
 
 - **1 Token efficiency:** routed deciding source only; supporting sources only on an evidence gap; light spec when eligible; objective exemptions apply; reference search cap 5 files; codebase neighbours depth 1; concise reports.
 - **2 Balance:** routed deciding source, plus supporting sources when the branch touches them; spec tier by criteria; exemptions only where this skill already allows them; neighbours depth 1, wider on evidence.
-- **3 Task accuracy:** every source whose branch the task touches, read fully; no light spec and no single-component exemption; full grilling of unanswered questions; reference search cap 15 files; codebase neighbours depth 2; extra verification pass before sign-off. Still never bulk-read a whole `references/` tree, `node_modules`, `.next`, `.venv`, `data/`, lockfiles, or binaries: accuracy comes from relevant evidence, not volume.
+- **3 Task accuracy:** exact original skill data, no compression: read EVERY original `SKILL.md` under this role's `references/` fully, word to word, before coding — both originals (Addy api-and-interface-design and ECC backend-patterns), not only the touched branch, and no master summary, excerpt, or search result substitutes for the full original text; no light spec and no single-component exemption; full grilling of unanswered questions; reference search cap 15 files; codebase neighbours depth 2; extra verification pass before sign-off. The no-bulk-read rule does not apply to this role's original `SKILL.md` set in mode 3; it still applies to data/binary trees, `node_modules`, `.next`, `.venv`, `data/`, lockfiles, and binaries.
 
 Mode precedence: where this mode block and the accuracy rules below disagree (supporting-source loading, search cap, neighbours depth, light spec, objective exemptions), the chosen mode wins. Supporting sources load only when their stack/framework matches repo evidence; a stack mismatch is marked `n/a: stack` and the source is not loaded, in every mode. In every mode: never trust without evidence, never assume; gates, tests, and verification are never skipped to save tokens. Record the chosen mode and the user's words in the load manifest (team: HANDOFF.md). One choice covers the whole task and every phase; never re-ask inside the task. A new task asks again, unless the user says `always <mode>`, which is then their standing preference until they change it. If the user refuses to pick, ask once more with the same three options; never pick for them. Shortcuts are hard to remember, so never require them: plain words count. If the task outgrows this one role, ask direction directly in the same simple style (stay solo, or switch to full team) instead of expecting a shortcut.
 

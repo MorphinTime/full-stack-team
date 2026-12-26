@@ -137,7 +137,7 @@ Solo mode never expands into team process, and team mode never shrinks into solo
 
 ## What's inside
 
-Each role is a master `SKILL.md` (workflow, conflict rules, sign-off checklist) plus its original sources kept verbatim under `references/` (Backend Coder's sources are combined into its master). Nothing compressed, nothing removed. Where sources disagree, the master decides, and the decision is written down.
+Each role is a master `SKILL.md` (workflow, conflict rules, sign-off checklist) plus its original sources kept verbatim under `references/`. Nothing compressed, nothing removed. Masters summarise and route for modes 1 and 2; mode 3 Task accuracy reads every original `SKILL.md` of the role fully, word to word, exact original data with no compression. Where sources disagree, the master decides, and the decision is written down.
 
 - **Architect**: Superpowers brainstorming and writing-plans, Matt Pocock grilling, domain-modeling, to-spec, to-tickets, handoff, codebase-design, Addy Osmani spec-driven development.
 - **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Taste Skill art direction and browser preview, Hallmark anti-slop lint, Emil Kowalski motion craft, Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.

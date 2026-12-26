@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.5 - 2026-12-26
+
+Exact original skill data in mode 3, every skill. Fresh comparison against all original skills found 68 reference files byte-identical to their originals; Backend Coder was the one exception, its two originals (Addy api-and-interface-design, ECC backend-patterns) combined and compressed into the master, code examples shortened. Both originals now sit verbatim under `skills/backend-coder/references/`. Mode 3 Task accuracy now means, in each role and each team phase: read EVERY original `SKILL.md` under that role's `references/` fully, word to word, before work — all of them, not only the touched branch, no master summary substituting. Modes 1 and 2 unchanged, compressed as before. Fresh folder-by-folder audit against today's original repos: 52 of 57 selected skill units exact file-for-file; fixed the one missing instruction file (Addy accessibility checklist). UI-UX-Pro-Max supporting files refreshed from upstream (4 files). Asset/media bulk not copied: Hallmark theme preview images (5.3 MB) and Taste assets (108.6 MB) are not instructions.
+
 ## 1.4.4 - 2026-12-26
 
 - Skill descriptions aligned with mode-only question: Team Lead description no longer says ask direction and mode. No behaviour change. Real test on PDFpack (88K lines): solo modes loaded 56K/74K/128K bytes, team modes 146K/172K/373K bytes, same correct result in all six runs.

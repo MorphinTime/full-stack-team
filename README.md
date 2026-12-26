@@ -130,6 +130,19 @@ Frontend and Backend share a written API contract section: one contract file is 
 5. Team artifacts stay in temp. Project and git stay clean.
 6. Never assume. Verify project facts from files or commands, or ask.
 
+## Token efficiency
+
+Accuracy is the priority, but waste is still engineered out:
+
+- **Solo mode loads one role only.** A button fix never loads Architect, QA, or Ship content.
+- **Team mode loads one phase at a time.** Roles hand off through a short temp `HANDOFF.md`, not by replaying the whole conversation.
+- **Lean descriptions.** Each skill description is one short line, so the always-loaded catalog cost stays minimal.
+- **Searchable data is searched, not read.** Design styles, palettes, and guidelines return only matching rows from the search script.
+- **No duplicated rules.** A rule lives in one master file or one reference, never both, so context is never spent twice on the same instruction.
+- **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
+
+The honest trade-off: inside its phase, a role reads all of its content fully. That costs tokens and buys accuracy: no skipped rules, no assumed facts.
+
 ## FAQ
 
 **Does this burn tokens?** Yes, by design. Each role reads its full content before acting. Accuracy was chosen over token cost. Solo mode limits the load to one role.

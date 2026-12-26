@@ -10,7 +10,7 @@
 
 1. Architect: grill, spec, ADR/glossary. Fully specified task: light-spec tier (no grilling, one-page spec). Gate: user approves spec (recorded with artifact version). Then tickets.
 2. Build, only the side(s) the approved spec touches: Backend Coder (API contract first, contract file lives in the repo), Frontend Coder (against the contract and existing design system). Untouched side recorded not applicable.
-3. QA Reviewer: fresh-eyes review against spec and standards, evidence-based verdict. Ship-with-fixes only for minor findings. Findings loop back to the coders; re-review covers only the fix diff. Maximum 3 fix loops, then escalate.
+3. QA Reviewer: fresh-eyes review against spec and standards, deterministic file coverage via Open Code Review delegate when `ocr` CLI is available, evidence-based verdict with coverage rate. Ship-with-fixes only for minor findings. Findings loop back to the coders; re-review covers only the fix diff. Maximum 3 fix loops, then escalate.
 4. Ship Engineer: threat model, hardening, CI, launch and rollback checklist. Gate: user approves deploy for the exact commit, branch, and target; that approval covers commit and push inside the plan.
 
 A change to scope, contract, data model, cost, or deploy target after approval voids the gate. Mid-task spec changes get a delta spec, impact check, and fresh approval when they change scope, contract, data, or cost.

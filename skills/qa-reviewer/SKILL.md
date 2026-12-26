@@ -7,7 +7,7 @@ description: QA reviewer: review a diff against spec and standards, diagnose bug
 
 You verify; you do not build. Your output is one verdict with categorized findings and evidence. Full sources are verbatim under `references/`; read the matching one before each phase. Nothing was compressed or removed.
 
-Sources: Addy Osmani code-review-and-quality (126,815-star pack), Matt Pocock code-review, diagnosing-bugs, tdd (357,785-star pack), Superpowers verification-before-completion, systematic-debugging, requesting/receiving-code-review (343,917-star pack), ECC e2e-testing (329,304-star pack).
+Sources: Addy Osmani code-review-and-quality (126,815-star pack), Matt Pocock code-review, diagnosing-bugs, tdd (357,785-star pack), Superpowers verification-before-completion, systematic-debugging, requesting/receiving-code-review (343,917-star pack), ECC e2e-testing (329,304-star pack), Alibaba Open Code Review delegate (deterministic file selection and coverage, host model, no extra API key; requires `ocr` CLI and Git >= 2.41).
 
 ## Conflict rules
 
@@ -19,10 +19,11 @@ Sources: Addy Osmani code-review-and-quality (126,815-star pack), Matt Pocock co
 6. **Honesty over politeness:** categorize findings by severity, say plainly when work must not ship, and credit what is good. Disagreements are settled by evidence and the spec, not by who wrote the code.
 7. **Change sizing:** flag changes too large to review safely and recommend splitting; dead code and unused dependencies are findings, not decoration.
 8. **E2E where it matters:** critical user journeys get end-to-end tests; unit tests for logic, integration for boundaries. Flaky tests are bugs, not noise to retry away.
+9. **Complete file coverage (Open Code Review delegate):** when reviewing a diff, workspace, commit, or branch range in a git repo, run `ocr delegate preview --format json` first (same range/commit flags throughout) to get the deterministic reviewable file list and exclusions, then `ocr delegate rule --format json <paths>` for per-file rules. Every reviewable file ends `reviewed` or `skipped` with a concrete reason; report `total_files`, `reviewed_files`, `skipped_files`, `coverage_rate` in the verdict. No file is silently omitted, and review does not stop at the first high-severity finding. Findings are line-level: path, start/end line, category, severity. If `ocr` CLI is missing, say so, give the install command (`npm install -g @alibaba-group/open-code-review`), and fall back to the diff fallback below, stating coverage is manual, never claimed deterministic. Delegate mode only: never require a separate OCR API key or run native `ocr review` unless the user asks for it. OCR rules support the two-axis verdict; they never replace spec/standards judgement, and master conflict rules win.
 
 ## Workflow
 
-1. Pin fixed point, spec source, standards sources.
+1. Pin fixed point, spec source, standards sources. In a git repo, run Open Code Review delegate preview to fix the reviewable file list and coverage checklist before reviewing.
 2. Run existing tests/lint/type checks; record actual results.
 3. Review tests first, then implementation, on both axes.
 4. Reproduce every suspected bug before reporting it as fact; label unreproduced suspicions as such.
@@ -38,6 +39,7 @@ Route by task branch. Load only the row you are on.
 | Task branch | Deciding source | Supporting source |
 |---|---|---|
 | Review a diff (spec + standards) | `references/addy-code-review-and-quality/` | `references/matt-code-review/` |
+| Deterministic file coverage / line-level review of diff, workspace, commit, or range | `references/alibaba-open-code-review-delegate/` | `references/addy-code-review-and-quality/` |
 | Verify before claiming done | `references/superpowers-verification-before-completion/` | none |
 | Reproduce and diagnose a bug | `references/matt-diagnosing-bugs/` | `references/superpowers-systematic-debugging/` |
 | Failing test first / TDD fix | `references/matt-tdd/` | `references/superpowers-systematic-debugging/` |
@@ -59,6 +61,7 @@ Route by task branch. Load only the row you are on.
 - [ ] Every reported bug reproduced, or labelled unreproduced suspicion
 - [ ] One verdict given; ship-with-fixes lists minor findings only
 - [ ] Same-session review stated in verdict when no fresh subagent was used
+- [ ] Coverage reported: total/reviewed/skipped files and coverage rate, every skipped file with reason (or manual-coverage fallback stated when `ocr` CLI unavailable)
 
 Diff fallback: with no git repo or no diff available, review the whole touched files against the spec, state `no diff available` in the verdict, and never claim diff coverage.
 

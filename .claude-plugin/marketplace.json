@@ -9,7 +9,7 @@
     {
       "name": "full-stack-team",
       "source": "./",
-      "version": "1.4.6",
+      "version": "1.5.0",
       "description": "One invoke. Five specialist AI roles. A complete software team for your coding agent: Architect, Frontend, Backend, QA, Ship, plus Team Lead orchestrator.",
       "category": "engineering",
       "keywords": [

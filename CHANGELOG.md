@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 - 2026-12-27
+
+QA Reviewer upgraded with Alibaba Open Code Review (delegate mode). Its skill is included verbatim under `skills/qa-reviewer/references/alibaba-open-code-review-delegate/` (Apache 2.0). QA now fixes the reviewable file list deterministically with `ocr delegate preview`, resolves per-file rules with `ocr delegate rule`, marks every file reviewed or skipped with reason, and reports total/reviewed/skipped files and coverage rate in the verdict, with line-level findings. Delegate mode uses the host agent model, no extra API key; requires `ocr` CLI (`npm install -g @alibaba-group/open-code-review`) and Git >= 2.41, with a stated manual-coverage fallback when the CLI is unavailable. Mode 3 reads it exact word to word with every other QA original (now 10); modes 1-2 compressed routing unchanged.
+
 ## 1.4.6 - 2026-12-26
 
 Docs sync for mode 3 exact original. README, GEMINI.md, docs/WORKFLOW.md, and docs/EXAMPLES.md now state the same rule as the skills: modes 1-2 compressed master routing, mode 3 Task accuracy reads every original SKILL.md of the role fully, word to word, plus pointed instruction files; asset/media bulk is not copied. Verified by 18-run test, all modes individual and team, 18/18 pass, mode 3 original counts exact (Architect 11/11, Backend 2/2, Frontend 44/44, QA 9/9, Ship 6/6, Team 66/66).

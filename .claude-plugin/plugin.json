@@ -1,0 +1,30 @@
+{
+  "name": "full-stack-team",
+  "version": "1.1.0",
+  "description": "One invoke. Five specialist AI roles. A complete software team for your coding agent: Architect, Frontend, Backend, QA, Ship, plus Team Lead orchestrator.",
+  "author": {
+    "name": "Janak Rathod",
+    "url": "https://github.com/MorphinTime"
+  },
+  "homepage": "https://github.com/MorphinTime/full-stack-team",
+  "repository": "https://github.com/MorphinTime/full-stack-team",
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "antigravity",
+    "coding-agent",
+    "full-stack",
+    "code-review",
+    "architecture"
+  ],
+  "skills": [
+    "./skills/team-lead",
+    "./skills/architect",
+    "./skills/frontend-coder",
+    "./skills/backend-coder",
+    "./skills/qa-reviewer",
+    "./skills/ship-engineer"
+  ]
+}

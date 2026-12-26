@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-26
+
+- Packaged as a plugin named `full-stack-team`: Claude Code plugin and marketplace manifests, Gemini CLI extension manifest. Skills inside unchanged: team-lead, architect, frontend-coder, backend-coder, qa-reviewer, ship-engineer. Solo and team modes work as before.
+- README token efficiency section, clean social preview banner, one-command install options.
+
 ## 1.0.0 - 2026-12-26
 
 - Initial release: five specialist roles (Architect, Frontend Coder, Backend Coder, QA Reviewer, Ship Engineer) plus Team Lead orchestrator.

@@ -1,0 +1,24 @@
+{
+  "name": "morphintime",
+  "owner": {
+    "name": "Janak Rathod",
+    "url": "https://github.com/MorphinTime"
+  },
+  "description": "Full-Stack Team: five specialist AI roles plus Team Lead, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "full-stack-team",
+      "source": "./",
+      "version": "1.1.0",
+      "description": "One invoke. Five specialist AI roles. A complete software team for your coding agent: Architect, Frontend, Backend, QA, Ship, plus Team Lead orchestrator.",
+      "category": "engineering",
+      "keywords": [
+        "ai-agents",
+        "agent-skills",
+        "full-stack",
+        "code-review",
+        "architecture"
+      ]
+    }
+  ]
+}

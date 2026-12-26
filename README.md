@@ -46,6 +46,21 @@ Phases hand off through a temp `HANDOFF.md`: what was done, artifacts produced, 
 
 ## Installation
 
+### Claude Code plugin (recommended)
+
+```
+/plugin marketplace add MorphinTime/full-stack-team
+/plugin install full-stack-team@morphintime
+```
+
+Then invoke `/full-stack-team:team-lead` for a full project, or one role solo, for example `/full-stack-team:frontend-coder`.
+
+### Gemini CLI extension
+
+```bash
+gemini extensions install https://github.com/MorphinTime/full-stack-team
+```
+
 ### Any agent, one command (skills CLI)
 
 ```bash

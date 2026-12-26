@@ -1,5 +1,7 @@
 # Full-Stack Team
 
+![Full-Stack Team](docs/social-preview.png)
+
 **One invoke. Five specialist AI roles. A complete software team for your coding agent.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -43,6 +45,12 @@ flowchart LR
 Phases hand off through a temp `HANDOFF.md`: what was done, artifacts produced, verification evidence, exact next step. The next phase verifies the sign-off before starting. Incomplete sign-off sends work back, never forward.
 
 ## Installation
+
+### Any agent, one command (skills CLI)
+
+```bash
+npx skills add MorphinTime/full-stack-team
+```
 
 ### Antigravity (macOS, 30 seconds)
 

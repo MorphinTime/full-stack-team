@@ -2,26 +2,27 @@
 
 ## Modes
 
-**Solo mode** is the default for a single task: one role, one job, report the result. No team artifacts, no other roles.
+**Solo mode** is the default for a single task: one role, one job, report the result with the deciding source named. No team artifacts, no other roles, other-role prerequisites do not apply. Commit, push, deploy, and destructive actions still need explicit approval.
 
-**Team mode** runs when the user asks for a team/full project or an approved spec exists. Phases run in order, one role at a time, with hard approval gates.
+**Team mode** runs when the user asks for a team/full project, or confirms continuing a spec that belongs to the current task. A stale spec never triggers team mode. Phases run in order, one role at a time, with recorded approval gates. Shortcuts `team, no ship` and `team, spec only` are pre-approved waivers; any other waiver is recorded with the user's words after stating the risk once.
 
 ## Phases and gates
 
-1. Architect: grill, spec, tickets, ADR/glossary. Gate: user approves spec.
-2. Backend Coder: API contract first, then build.
-3. Frontend Coder: build against the contract and the existing design system.
-4. QA Reviewer: fresh-eyes review against spec and standards, evidence-based verdict. Findings loop back to the coders; re-review covers only the fix diff.
-5. Ship Engineer: threat model, hardening, CI, launch and rollback checklist. Gate: user approves deploy.
+1. Architect: grill, spec, ADR/glossary. Gate: user approves spec (recorded with artifact version). Then tickets.
+2. Build, only the side(s) the approved spec touches: Backend Coder (API contract first, contract file lives in the repo), Frontend Coder (against the contract and existing design system). Untouched side recorded not applicable.
+3. QA Reviewer: fresh-eyes review against spec and standards, evidence-based verdict. Ship-with-fixes only for minor findings. Findings loop back to the coders; re-review covers only the fix diff. Maximum 3 fix loops, then escalate.
+4. Ship Engineer: threat model, hardening, CI, launch and rollback checklist. Gate: user approves deploy for the exact commit, branch, and target; that approval covers commit and push inside the plan.
+
+A change to scope, contract, data model, cost, or deploy target after approval voids the gate. Mid-task spec changes get a delta spec, impact check, and fresh approval when they change scope, contract, data, or cost.
 
 ## Artifacts
 
-All coordination artifacts live outside the project in `${TMPDIR:-/tmp}/<project-name>-team/`: `HANDOFF.md`, `spec.md`, `tickets/`, `adr/`, `GLOSSARY.md`, `api-contract.md`, `review-<date>.md`, `launch-<date>.md`. None are committed. Only code and tests land in the project. If the project already has an API contract or design system file, the team uses that existing file.
+Coordination artifacts live outside the project in `${TMPDIR:-/tmp}/<project-name>-<path-hash>-team/`: `HANDOFF.md` (append-only), `spec.md`, `tickets/`, `adr/`, `GLOSSARY.md`, `api-contract.md` (working draft), `review-<date>.md`, `launch-<date>.md`. None are committed. Code, tests, and the API contract file land in the project. If the project already has an API contract or design system file, the team uses that existing file.
 
 ## Handoff and sign-off
 
-Every phase starts by reading `HANDOFF.md` and its input artifact, and ends by updating `HANDOFF.md` with date/time, phase finished, artifact paths, decisions, verification evidence, open risks, and the exact next step. The next phase verifies the sign-off and re-checks branch, tests, and deploy state before acting. Incomplete sign-off sends work back, never forward.
+Every phase starts by reading `HANDOFF.md` (checking it belongs to the current task) and its input artifact, and ends by appending a dated section: phase finished, artifact paths, decisions, load manifest, gate records, verification evidence, open risks, exact next step. The next phase verifies the sign-off and re-checks branch, tests, and deploy state before acting. Incomplete sign-off sends work back, never forward.
 
 ## Role discipline
 
-Stay in your job. No phase skipped, merged, or reordered. No instruction bypassed: conflicts are decided by the master conflict rules, and anything still unclear stops for the user's decision. Gates pass only on explicit approval.
+Stay in your job. No phase skipped, merged, or reordered, except untouched build side, pre-approved shortcut, or recorded owner waiver. Every master and routed-source rule applies; unrouted rules apply after escalation loads them. Conflicts are decided by the master conflict rules, and anything still unclear stops for the user's decision. Gates pass only on explicit, recorded approval.

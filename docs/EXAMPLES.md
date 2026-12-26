@@ -35,14 +35,14 @@ Build a small expense tracker web app. Login, add expense, monthly total chart.
 Deploy on my Mac with Docker when ready.
 ```
 
-1. Architect grills the open questions, writes spec and tickets to the temp team folder.
-2. You reply `approved`.
-3. Backend defines the API contract and builds; Frontend builds against the contract.
-4. QA reviews with evidence; findings loop back to the coders until the verdict is ship.
-5. Ship hardens, sets up CI and Docker, writes the launch and rollback checklist.
-6. You reply `approved`. It deploys, verifies live behaviour, and reports with the rollback path.
+1. Architect grills the open questions, writes the spec to the temp team folder.
+2. You reply `approved spec v1`. Approval is recorded against that version; then tickets are written.
+3. Backend defines the API contract (a real file in the repo) and builds; Frontend builds against the contract.
+4. QA reviews with evidence; findings loop back to the coders until the verdict is ship (maximum 3 loops, then it escalates to you).
+5. Ship hardens, sets up CI and Docker, writes the launch and rollback checklist with the exact commit, branch, and target.
+6. You reply `approved deploy <commit> to <target>`. It commits/pushes inside that plan, deploys, verifies live behaviour, and reports with the rollback path.
 
 ## Team shortcuts
 
 - `team, no ship: build an expense tracker` stops after the QA verdict.
-- `team, spec only: build an expense tracker` stops after spec approval.
+- `team, spec only: build an expense tracker` stops after spec approval, before tickets.

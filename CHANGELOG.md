@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.1 - 2026-12-26
+
+Smoke-test fixes: 15 scenarios simulated against v1.3.0 (3 clean pass, 7 loose, 5 fail); all gaps fixed.
+
+- QA fresh-eyes defined for one-task team mode (fresh subagent if the host supports it, otherwise same-session stated in the verdict); no more fresh-session contradiction.
+- Emil Kowalski routing names exact sub-skill files; every Frontend routing row carries a path; missing rows added across all roles (accessibility, forms, performance, i18n, security review, incident/rollback, DNS/SSL, migration, and more) plus an unrouted catch-all.
+- Gates are recorded with artifact version/hash and the user's words; scope/contract/data/cost/deploy-target changes void approval. Ship-with-fixes limited to minor findings; maximum 3 QA fix loops, then escalate.
+- Stale temp spec no longer hijacks solo tasks; solo prerequisites defined (other-role gates do not apply, destructive/commit/push/deploy still need explicit approval); solo QA fixes only when asked.
+- Spec approved before tickets; `team, spec only` stops before tickets. Contract location resolved: contract file lives in the repo, temp file is the working draft.
+- Supporting sources load on evidence only (table column is a pointer); reference search capped at 5 files; codebase neighbours depth 1 with a read-set stop; load manifest recorded per phase/report.
+- Owner-override and spec-change protocols added; shortcuts legitimised in role discipline; commit/push covered only inside the approved deploy plan.
+- Sign-off checklists added to Architect, QA Reviewer, and Ship Engineer. Temp folder is collision-safe (project name + path hash), HANDOFF.md append-only.
+- Proportionality rule: small fixes mark non-applicable checklist items `n/a: <reason>`; unavailable verification tools are stated, never claimed. Hallmark lint-only for existing pages/small fixes. Frontend intro corrected to seven sources; README, GEMINI.md, WORKFLOW, and EXAMPLES synced.
+
 ## 1.3.0 - 2026-12-26
 
 - Token-smart accuracy, no accuracy loss. Roles read their master fully, route to the deciding source for the task branch, and read that source's `SKILL.md` fully; reference trees are searched for matching files, never bulk-read. Supporting sources load on evidence, and a role escalates to more sources or asks the user instead of assuming.

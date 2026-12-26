@@ -27,7 +27,7 @@ My agent kept making the same mistakes. It started coding before it understood t
 Real teams avoid this with roles and gates, so I encoded that:
 
 - The Architect plans and writes no code. QA reviews and writes no feature code. Ship deploys only after a QA verdict and your approval. No phase gets skipped because the task looks easy.
-- You approve two things: the spec, then the deploy. Everything between runs itself.
+- You approve two things: the spec, then the deploy. Between gates the team runs itself, asking only what the project cannot answer.
 - Each role reads its master instructions fully, then routes to the one source that decides its task branch and reads that fully. It checks project facts from files instead of guessing. Accuracy without loading everything.
 - Specs, tickets, handoffs, and reviews live in a temp folder (`${TMPDIR}/<project>-team/`). Your project and git stay clean. Only code and tests land in the repo.
 - Small task? Invoke one role. Full project? `/team-lead` once.
@@ -36,8 +36,8 @@ Real teams avoid this with roles and gates, so I encoded that:
 
 ```mermaid
 flowchart LR
-    A[Architect<br/>grill, spec, tickets] -->|you approve spec| B[Backend Coder<br/>API contract + build]
-    B --> C[Frontend Coder<br/>build against contract]
+    A[Architect<br/>grill, spec] -->|you approve spec, then tickets| B[Backend Coder<br/>API contract + build, if spec touches it]
+    B --> C[Frontend Coder<br/>build against contract, if spec touches it]
     C --> D[QA Reviewer<br/>verdict with evidence]
     D -->|findings| B
     D -->|ship verdict| E[Ship Engineer<br/>harden, CI, deploy]
@@ -107,7 +107,7 @@ Build a small expense tracker web app. Login, add expense, monthly total chart.
 Deploy on my Mac with Docker when ready.
 ```
 
-The team grills you on the few questions the project cannot answer, writes a spec, and waits for your approval. Then it builds, reviews, fixes, prepares deployment, and waits for your deploy approval. You reply `approved` twice. That is the whole interface.
+The team grills you on the few questions the project cannot answer, writes a spec, and waits for your approval. Then it writes tickets, builds only the side(s) the spec touches, reviews, fixes, prepares deployment, and waits for your deploy approval. Approvals are recorded against the exact artifact version, so a changed spec or deploy plan asks again.
 
 Shortcuts:
 
@@ -135,7 +135,7 @@ Solo mode never expands into team process, and team mode never shrinks into solo
 
 ## What's inside
 
-Each role is a master `SKILL.md` (workflow, conflict rules, checklists) plus full original sources kept verbatim under `references/`. Nothing compressed, nothing removed. Where sources disagree, the master decides, and the decision is written down.
+Each role is a master `SKILL.md` (workflow, conflict rules, sign-off checklist) plus its original sources kept verbatim under `references/` (Backend Coder's sources are combined into its master). Nothing compressed, nothing removed. Where sources disagree, the master decides, and the decision is written down.
 
 - **Architect**: Superpowers brainstorming and writing-plans, Matt Pocock grilling, domain-modeling, to-spec, to-tickets, handoff, codebase-design, Addy Osmani spec-driven development.
 - **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Taste Skill art direction and browser preview, Hallmark anti-slop lint, Emil Kowalski motion craft, Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.
@@ -163,7 +163,7 @@ Accuracy is the priority, but waste is still engineered out:
 - **Team mode loads one phase at a time.** Roles hand off through a short temp `HANDOFF.md`, not by replaying the whole conversation.
 - **Lean descriptions.** Each skill description is one short line, so the always-loaded catalog cost stays minimal.
 - **Searchable data is searched, not read.** Design styles, palettes, and guidelines return only matching rows from the search script.
-- **No duplicated rules.** A rule lives in one master file or one reference, never both, so context is never spent twice on the same instruction.
+- **Shared rules, loaded once per session.** The accuracy, handoff, and discipline blocks are identical in every master so a solo role stands alone; in team mode, content already loaded is never re-read in a later phase.
 - **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
 
 - **Routed loading, not everything loading.** A role reads its master fully, then the deciding source for its task branch. Other sources stay on disk and load only when the task needs them. In v1.2.0 every role read every reference: one real team task on an 87K-line codebase burned 372K tokens, and Frontend Coder's reference tree alone was ~482K tokens. Routed loading cuts a typical frontend branch to roughly 10K tokens of instructions, with the same rules deciding the work.

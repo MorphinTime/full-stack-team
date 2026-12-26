@@ -2,14 +2,14 @@
 
 ![Full-Stack Team](docs/social-preview.png)
 
-**One invoke. Five specialist AI roles. A complete software team for your coding agent.**
+One invoke, five specialist roles. I built this because one generalist agent kept doing everything half-well.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-6-blue.svg)](skills/)
 [![Antigravity](https://img.shields.io/badge/Antigravity-ready-green.svg)](#installation)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-green.svg)](#installation)
 
-Stop prompting one generalist agent and hoping. Full-Stack Team gives your coding agent five specialist roles with hard boundaries, plus a Team Lead that runs them in order:
+Full-Stack Team splits the work the way a real team does. Five roles with hard boundaries, and a Team Lead that runs them in order:
 
 | Role | Invoke | Job | Output |
 |---|---|---|---|
@@ -20,15 +20,17 @@ Stop prompting one generalist agent and hoping. Full-Stack Team gives your codin
 | Ship Engineer | `/ship-engineer` | Security, CI/CD, Docker, deploy, rollback | Safe launch |
 | **Team Lead** | `/team-lead` | **Run all five in one task** | **Finished product** |
 
-## Why this exists
+## Why I built this
 
-Single-agent coding fails in predictable ways: it starts coding before understanding, designs a new style on every page, reviews its own work kindly, and ships without a rollback plan. Real teams solve this with roles and gates. This pack encodes that:
+My agent kept making the same mistakes. It started coding before it understood the task. It invented a new style on every page. It reviewed its own work and, surprise, approved it. Then it shipped with no way back.
 
-- **Role discipline.** Architect writes no code. QA writes no feature code. Ship deploys only after QA verdict and your approval. No phase is skipped, merged, or reordered.
-- **Approval gates.** You approve the spec, then the deploy. Everything between runs itself.
-- **Max accuracy over token cost.** Every role reads all of its content fully before acting and never assumes project facts. Verify from files, or ask.
-- **Clean projects.** Specs, tickets, handoffs, reviews, and launch checklists live in a temp folder (`${TMPDIR}/<project>-team/`), never in your project or git. Only code and tests land in the repo.
-- **Solo or team.** Small task? Invoke one role. Full project? `/team-lead` once.
+Real teams avoid this with roles and gates, so I encoded that:
+
+- The Architect plans and writes no code. QA reviews and writes no feature code. Ship deploys only after a QA verdict and your approval. No phase gets skipped because the task looks easy.
+- You approve two things: the spec, then the deploy. Everything between runs itself.
+- Each role reads all of its instructions before acting and checks project facts from files instead of guessing. This costs tokens. I chose accuracy anyway.
+- Specs, tickets, handoffs, and reviews live in a temp folder (`${TMPDIR}/<project>-team/`). Your project and git stay clean. Only code and tests land in the repo.
+- Small task? Invoke one role. Full project? `/team-lead` once.
 
 ## How it works
 
@@ -168,7 +170,7 @@ The honest trade-off: inside its phase, a role reads all of its content fully. T
 
 ## FAQ
 
-**Does this burn tokens?** Yes, by design. Each role reads its full content before acting. Accuracy was chosen over token cost. Solo mode limits the load to one role.
+**Does this burn tokens?** Yes. Each role reads its full instructions before acting, and I chose accuracy over token cost. Solo mode keeps the load to one role, which is where most day-to-day work happens anyway.
 
 **Which agents work?** Any agent that reads `SKILL.md` skills: Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and compatible tools.
 
@@ -180,7 +182,7 @@ The honest trade-off: inside its phase, a role reads all of its content fully. T
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: keep sources verbatim, resolve conflicts in the master file, and never weaken role discipline or the gates.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Short version: keep sources verbatim, resolve conflicts in the master file, and do not weaken the role discipline or the gates.
 
 ## Credits
 

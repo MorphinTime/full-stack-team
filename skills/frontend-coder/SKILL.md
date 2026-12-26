@@ -65,6 +65,27 @@ Three sources added in plugin v1.2.0, full text under `references/taste-skill/`,
 4. **Motion craft (Emil):** ease-out on enter, never scale from 0, every button has an active state, animate only with purpose, and know when not to animate. Where Emil and UI-Effect disagree on a micro-interaction, UI-Effect exact catalog timings win; Emil wins on general motion judgement.
 5. **Existing design system still wins.** Taste and Hallmark themes apply to new pages or explicit redesigns only. They never restyle an existing product mid-project without user approval.
 
+## Source routing: which source decides what
+
+The agent does not choose by preference. It routes by task branch, in this order:
+
+| Task branch | Deciding source | Supporting sources |
+|---|---|---|
+| Existing page, existing design system | Project design system and tokens | Addy state/accessibility rules |
+| New page or explicit redesign | Taste art direction, then UI UX Pro Max values | Hallmark theme check |
+| Colour, palette, fonts, layout style | UI UX Pro Max search result | Taste direction |
+| Component structure, hooks, state | ECC frontend patterns | Addy architecture |
+| Loading, empty, error, permission states | Addy frontend UI engineering | ECC async patterns |
+| Micro-interaction, loader, tab, toast, modal | UI-Effect exact catalog timing | Emil motion judgement |
+| General animation, enter/exit, gestures | Emil Kowalski rules | UI-Effect durations |
+| Before declaring UI done | Hallmark anti-slop lint + browser preview | Addy verification checklist |
+
+Routing rules:
+1. Identify the branch first, name the deciding source in the handoff, then read that source fully before acting.
+2. Supporting sources may add detail; they never override the deciding source.
+3. If two sources still conflict after routing, the precedence and conflict rules in this master decide. If still unclear, stop and ask the user.
+4. The pre-delivery checklist is the final gate: browser preview seen, Hallmark findings fixed or waived, accessibility checked, states present. Any unchecked item means not done.
+
 ## Shared contract with Backend Coder (when both skills run in one task)
 
 - One API contract is the single source of truth (OpenAPI/schema committed in the repo). Backend defines it, frontend consumes it; neither side invents fields. Contract changes update both sides in the same task.

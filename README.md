@@ -137,7 +137,7 @@ Solo mode never expands into team process, and team mode never shrinks into solo
 
 ## What's inside
 
-Each role is a master `SKILL.md` (workflow, conflict rules, sign-off checklist) plus its original sources kept verbatim under `references/` (asset/media bulk such as preview images is not copied). Masters summarise and route for modes 1 and 2, compressed by design; mode 3 Task accuracy reads every original `SKILL.md` of the role fully, word to word, exact original data with no compression, plus every instruction file the originals point to. Where sources disagree, the master decides, and the decision is written down.
+Each role is a master `SKILL.md` (workflow, conflict rules, sign-off checklist) plus its original sources kept verbatim under `references/` (asset/media bulk such as preview images is not copied). Masters summarise and route for mode 1, compressed by design; mode 2 Task accuracy reads every original `SKILL.md` of the role fully, word to word, exact original data with no compression, plus every instruction file the originals point to. Where sources disagree, the master decides, and the decision is written down.
 
 - **Architect**: Superpowers brainstorming and writing-plans, Matt Pocock grilling, domain-modeling, to-spec, to-tickets, handoff, codebase-design, Addy Osmani spec-driven development.
 - **Frontend Coder**: UI UX Pro Max design intelligence (searchable styles, palettes, font pairings, UX guidelines), Taste Skill art direction and browser preview, Hallmark anti-slop lint, Emil Kowalski motion craft, Addy Osmani frontend UI engineering, ECC frontend patterns, UI-Effect motion specification.
@@ -169,7 +169,7 @@ Accuracy is the priority, but waste is still engineered out:
 - **Temp artifacts, short reports.** Specs and reviews are referenced by path; the Team Lead reports at gates and at the end, not step by step.
 
 - **Light spec and hotfix paths.** A fully specified task skips grilling for a one-page light spec. `team, hotfix:` runs an urgent path that still requires reproduce evidence, a QA verdict, and deploy approval. A single-component frontend change skips the Hallmark lint load.
-- **No shortcuts to memorise. Your skill choice picks direction; you pick mode, every task.** Invoke one role skill and direction is already one role only, so it asks only mode: 1 Token efficiency, 2 Balance, 3 Task accuracy. Invoke Team Lead and direction is already full team to deploy, so it also asks only mode. Say "no deploy" or "spec only" in plain words if you want it to stop earlier. Shortcuts still work if you know them, but are never required. Gates, tests, and verification are never skipped in any mode.
+- **No shortcuts to memorise. Your skill choice picks direction; you pick mode, every task.** Invoke one role skill and direction is already one role only, so it asks only mode: 1 Token efficiency, 2 Task accuracy. Invoke Team Lead and direction is already full team to deploy, so it also asks only mode. Before Architect grill questions it confirms who you are: 1 Developer (original technical questions) or 2 Vibe coder (simple basic-English questions, no technical words). Say "no deploy" or "spec only" in plain words if you want it to stop earlier. Shortcuts still work if you know them, but are never required. Gates, tests, and verification are never skipped in any mode.
 - **Routed loading, not everything loading.** A role reads its master fully, then the deciding source for its task branch. Other sources stay on disk and load only when the task needs them. In v1.2.0 every role read every reference: one real team task on an 87K-line codebase burned 372K tokens, and Frontend Coder's reference tree alone was ~482K tokens. Routed loading cuts a typical frontend branch to roughly 10K tokens of instructions, with the same rules deciding the work.
 - **Map the codebase, then read.** Search and file tree first; read touched files, neighbours, and tests. No whole-codebase reads, no `node_modules`, no lockfiles.
 - **No re-reads.** A later phase or fix loop re-reads only what changed, not the whole spec, diff, or skill again.
@@ -182,7 +182,7 @@ The honest trade-off: if routed sources cannot answer a question the task depend
 
 **Which agents work?** Any agent that reads `SKILL.md` skills: Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and compatible tools.
 
-**Can I use one role alone?** Yes. Invoke that role directly; that choice already picked direction, so it asks only mode 1, 2, or 3. Task size never decides for you.
+**Can I use one role alone?** Yes. Invoke that role directly; that choice already picked direction, so it asks only mode 1 or 2. Task size never decides for you.
 
 **Where do specs and handoffs go?** `${TMPDIR:-/tmp}/<project-name>-team/`. Delete the folder when the work is done. Nothing team-related is committed.
 

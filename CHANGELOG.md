@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 - 2026-12-27
+
+Two changes. (1) Who are you first: Architect grill and Team Lead spec phase confirm "1 Developer · 2 Vibe coder" before questions. Developer gets the original technical grill. Vibe coder gets simple basic-English questions only, no technical words, user-visible choices with options, daily-life example, and recommendation; Architect takes technical decisions and records them in the spec. Standing answers respected, never re-asked in a task. (2) Balance mode removed from all skills and docs. Only 1 Token efficiency (compressed) and 2 Task accuracy (exact originals word to word) remain; old "mode 3" still means task accuracy, "balance" asks again.
+
 ## 1.5.1 - 2026-12-27
 
 Docs sync: GEMINI.md and docs/EXAMPLES.md now describe QA Reviewer's Open Code Review delegate coverage, matching README, WORKFLOW, CHANGELOG, and the QA skill.
